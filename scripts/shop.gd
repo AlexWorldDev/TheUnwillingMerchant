@@ -557,7 +557,7 @@ func draw_world_objects():
  object_at(2,Rect2(197,179,146,134),"Гербы на стене — отношения с жителями, знатью, церковью и гильдиями",func(): open_reputation())
  object_at(0,Rect2(141,526,222,68),"Открытая книга на прилавке — справочник оценщика, 28 товаров",func(): open_book())
  object_at(1,Rect2(10,522,128,76),"Книга с пером на прилавке — доходы, расходы и история сделок",func(): open_ledger())
- object_at(8,Rect2(258,850,174,128),"Ящик под прилавком — сырьё, договоры и прибывшие обозы",func(): open_supplies())
+ object_at(8,Rect2(258,850,174,128),"Купеческий ящик — карта дорог и накладные обозов",func(): open_supplies())
  object_at(7,Rect2(397,239,85,111),"Инструменты на стене — полки, убранство и улучшения мастерской",func(): open_improvements())
  var plants_ready: int = 0
  for pot in game.pots:
@@ -1587,35 +1587,10 @@ func open_garden():
  notice(sheet,1300,837)
 
 func open_supplies():
- var sheet = modal("Купеческий ящик • поставки и сырьё",1380,910)
- text_at(sheet,"Торговое место у ворот: %d / 2. Улучшайте его молотком. Обозы оплачиваются заранее; при приёмке нужны свободные полки." % game.furnishings.supplies,Rect2(41,88,1290,51),20,MUTED)
- var suppliers = scroll_area(sheet,Rect2(40,158,750,661),1000)
- for i in range(Production.SUPPLIERS.size()):
-  var entry: Dictionary = Production.SUPPLIERS[i]
-  var card = paper(suppliers,Rect2(0,i*195,728,183))
-  text_at(card,entry.name,Rect2(18,12,690,37),24,INK,true)
-  text_at(card,entry.description,Rect2(18,55,690,55),18)
-  var order: Dictionary = {}
-  for candidate in game.orders:
-   if candidate.supplier==entry.id:
-    order = candidate
-    break
-  var locked: bool = int(game.furnishings.supplies)<int(entry.level)
-  if not order.is_empty():
-   var ready: bool = int(order.ready_day)<=game.day
-   button(card,"Принять обоз" if ready else "В пути до дня %d" % order.ready_day,Rect2(18,126,690,40),func(): act_and_reopen(func(): return game.receive_order(order.uid),func(): open_supplies()),ready,not ready or not game.can_work())
-  else:
-   button(card,"Нужно торговое место ур. %d" % entry.level if locked else "Заказать · %d мон. • %d дн." % [entry.cost,entry.days],Rect2(18,126,690,40),func(): act_and_reopen(func(): return game.order_delivery(entry.id),func(): open_supplies()),false,locked or not game.can_work())
- text_at(sheet,"СЫРЬЁ С РЫНКА",Rect2(826,157,507,35),23,INK,true)
- text_at(sheet,"Розница доступна сразу. В обозах дешевле.",Rect2(826,196,507,35),17,MUTED)
- var market = scroll_area(sheet,Rect2(826,245,509,569),Production.MATERIALS.size()*61)
- var keys: Array = Production.MATERIALS.keys()
- for i in range(keys.size()):
-  var id: String = keys[i]
-  var entry: Dictionary = Production.MATERIALS[id]
-  text_at(market,"%s: %d" % [entry.name,int(game.materials.get(id,0))],Rect2(0,i*61,296,44),19)
-  button(market,"+5 · %d мон." % (int(entry.price)*5),Rect2(309,i*61,174,40),func(): act_and_reopen(func(): return game.buy_material(id),func(): open_supplies()),false,not game.can_work())
- notice(sheet,1380,837)
+ var sheet=modal("Карта торговых дорог",1540,930)
+ var window=preload("res://scripts/supply_window.gd").new()
+ window.host=self
+ sheet.add_child(window)
 
 func open_help():
  var sheet = modal("Памятка крепостному лавочнику",1160,900)
@@ -1718,6 +1693,11 @@ func run_ui_check():
  payment_interactions=false
  await get_tree().process_frame
  await get_tree().process_frame
+ if "--supplies-only" in OS.get_cmdline_user_args():
+  await check_supply_map_ui()
+  print("SUPPLY_MAP_UI_CHECK_OK")
+  get_tree().quit()
+  return
  if "--town-only" in OS.get_cmdline_user_args():
   await check_town_ui()
   print("TOWN_UI_CHECK_OK")
@@ -1805,6 +1785,7 @@ func run_ui_check():
  await check_trade_feedback_ui()
  await check_haggle_ui()
  await check_cash_ui()
+ await check_supply_map_ui()
  await check_speech_and_calendar()
  close_modal()
  close_book()
@@ -2529,6 +2510,91 @@ func check_authenticity_ui():
  refresh()
  set_trade_log_visible(before_log)
  print("AUTHENTICITY_UI_OK: incoming accusation, owned-copy checkbox and red tooltip, immediate automatic pricing, detected fraud, honest default, stable claims and genuine-item inspection")
+
+func check_supply_map_ui():
+ var before=game
+ var old_dialogue=dialogue
+ var old_closed=closed
+ close_modal();close_book()
+ if is_instance_valid(debug_panel): toggle_graphics_debug()
+ game=Economy.new(731);game.start()
+ game.coins=1000;game.stock=[];game.furnishings.supplies=1
+ game.town.events=[];game.town.stories=[]
+ closed=false;dialogue="";selected_trade_uid=""
+ refresh()
+ await get_tree().process_frame
+ var crate=stage.get_node("WorldObject8")
+ await ui_click(crate.get_global_transform_with_canvas()*(crate.size*.5))
+ var window=overlay.find_child("SupplyWindow",true,false)
+ verify_item_debug(window!=null and window.map.hotspots.size()==11 and window.map.art!=null,"The actual merchant crate must open the painted map with our shop and ten suppliers")
+ var map_rect=window.map.get_global_transform_with_canvas()*Rect2(Vector2.ZERO,window.map.size)
+ verify_item_debug(get_viewport_rect().encloses(map_rect),"The map must fit the native-resolution screen")
+ await snapshot("supply-map-overview-screen")
+ var marker:Control=window.map.hotspots.farmer
+ await ui_click(marker.get_global_transform_with_canvas()*(marker.size*.5))
+ verify_item_debug(window.selected=="farmer" and window.readouts.has("material:vegetable"),"Clicking the farm building must open that farm's selectable goods")
+ var plus:Button=window.readouts["material:vegetable"].plus
+ await ui_click(plus.get_global_transform_with_canvas()*(plus.size*.5))
+ await ui_click(plus.get_global_transform_with_canvas()*(plus.size*.5))
+ plus=window.readouts["material:root"].plus
+ await ui_click(plus.get_global_transform_with_canvas()*(plus.size*.5))
+ verify_item_debug(window.total.text.contains("9") and not window.send.disabled,"The live manifest must quote two vegetables, one root and exactly one carriage fee")
+ await snapshot("supply-map-farm-selection-screen")
+ var original_vegetables=int(game.materials.vegetable)
+ var original_roots=int(game.materials.root)
+ var send=window.send
+ await ui_click(send.get_global_transform_with_canvas()*(send.size*.5))
+ verify_item_debug(game.orders.size()==1 and game.coins==991 and game.orders[0].cargo.size()==2,"The actual dispatch button must store only the chosen quantities and charge once")
+ var receive=window.detail.find_child("CargoReceive",true,false)
+ verify_item_debug(receive!=null and receive.disabled,"An ordered wagon must show its manifest and cannot unload while still travelling")
+ await snapshot("supply-map-wagon-in-transit-screen")
+ var due=int(game.orders[0].ready_day)
+ close_modal();game.day=due;refresh()
+ await get_tree().process_frame
+ crate=stage.get_node("WorldObject8")
+ await ui_click(crate.get_global_transform_with_canvas()*(crate.size*.5))
+ window=overlay.find_child("SupplyWindow",true,false)
+ var invoice=window.detail.find_child("CargoInvoice_farmer",true,false)
+ verify_item_debug(invoice!=null,"Reopening the crate must retain the paid wagon and offer its manifest from our shop")
+ await ui_click(invoice.get_global_transform_with_canvas()*(invoice.size*.5))
+ receive=window.detail.find_child("CargoReceive",true,false)
+ verify_item_debug(not receive.disabled,"A due wagon must become available to unload")
+ await ui_click(receive.get_global_transform_with_canvas()*(receive.size*.5))
+ verify_item_debug(game.orders.is_empty() and int(game.materials.vegetable)==original_vegetables+2 and int(game.materials.root)==original_roots+1 and game.coins==991,"Unloading must transfer exactly the selected cargo without charging again")
+ marker=window.map.hotspots.smith
+ await ui_click(marker.get_global_transform_with_canvas()*(marker.size*.5))
+ for key in ["item:axe","item:dagger"]:
+  plus=window.readouts[key].plus
+  await ui_click(plus.get_global_transform_with_canvas()*(plus.size*.5))
+ send=window.send
+ await ui_click(send.get_global_transform_with_canvas()*(send.size*.5))
+ verify_item_debug(game.orders.size()==1 and game.coins==922,"The smith must dispatch only the two selected resale items plus its single carriage fee")
+ due=int(game.orders[0].ready_day)
+ close_modal();game.day=due;refresh()
+ await get_tree().process_frame
+ open_supplies()
+ window=overlay.find_child("SupplyWindow",true,false)
+ invoice=window.detail.find_child("CargoInvoice_smith",true,false)
+ await ui_click(invoice.get_global_transform_with_canvas()*(invoice.size*.5))
+ receive=window.detail.find_child("CargoReceive",true,false)
+ await ui_click(receive.get_global_transform_with_canvas()*(receive.size*.5))
+ await get_tree().process_frame
+ verify_item_debug(game.stock.size()==2 and game.orders.is_empty() and shelf_place.bodies.size()+alcove_place.bodies.size()==2,"Unloaded resale goods must appear as real draggable bodies in the actual storage")
+ await snapshot("supply-map-unloaded-screen")
+ marker=window.map.hotspots.caravan
+ await ui_click(marker.get_global_transform_with_canvas()*(marker.size*.5))
+ plus=window.readouts["item:ring"].plus
+ await ui_click(plus.get_global_transform_with_canvas()*(plus.size*.5))
+ verify_item_debug(window.send.disabled and window.notice.text.contains("договор"),"The distant caravan must preview its cargo while honouring the existing second trade contract")
+ await snapshot("supply-map-distant-contract-screen")
+ marker=window.map.get_node("MapLabel_mine")
+ await ui_click(marker.get_global_transform_with_canvas()*(marker.size*.5))
+ verify_item_debug(window.selected=="mine" and window.readouts.has("material:salt") and window.readouts.size()==1,"Clicking the mine must select its actual salt output rather than another place's catalog")
+ await snapshot("supply-map-salt-mine-screen")
+ close_modal()
+ game=before;dialogue=old_dialogue;closed=old_closed;selected_trade_uid=""
+ refresh()
+ print("SUPPLY_MAP_UI_OK: physical crate, painted map,10 sources and shop, real building clicks, selected quantities, exact invoice, paid travel, persistent manifests, raw unloading and two physical resale items")
 
 func check_town_ui():
  var before=game

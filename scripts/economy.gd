@@ -10,7 +10,8 @@ const Dialogues = preload("res://scripts/dialogues.gd")
 const SpokenItems = preload("res://scripts/spoken_items.gd")
 const Negotiation = preload("res://scripts/negotiation.gd")
 const Town=preload("res://scripts/town_simulation.gd")
-const SAVE_VERSION = 14
+const Routes=preload("res://scripts/supply_routes.gd")
+const SAVE_VERSION = 15
 const FREEDOM_PRICE = 1200
 const LORD_NAME = "барон Воронец"
 var town: Dictionary = {}
@@ -1421,6 +1422,24 @@ func harvest(index: int) -> String:
  record("Собран урожай: %s ×%d." % [Production.MATERIALS[crop.output].name,crop["yield"]])
  return "Собрано: %s ×%d. Можно посадить новое растение." % [Production.MATERIALS[crop.output].name,crop["yield"]]
 
+func order_cargo(id:String,selection:Dictionary) -> Dictionary:
+ if not can_work(): return {"ok":false,"text":"Сначала закончим расчёт. Потом отправим заказ."}
+ var place=Routes.place(id)
+ if place.is_empty(): return {"ok":false,"text":"Поставщик не найден."}
+ if int(furnishings.supplies)<int(place.level): return {"ok":false,"text":"Сначала нужно договориться с купцами у ворот."}
+ for order in orders:
+  if str(order.supplier)==id: return {"ok":false,"text":"Один обоз отсюда уже заказан. Сначала дождёмся его."}
+ var quote=Routes.quote(id,selection)
+ if not quote.ok: return quote
+ if cash_box_coins()<int(quote.cost): return {"ok":false,"text":"В кассе не хватает монет. За груз и дорогу нужно %d." % int(quote.cost)}
+ var order={"supplier":id,"ordered_day":day,"ready_day":day+int(quote.days),"uid":str(rng.randi()),"cargo":quote.cargo.duplicate(true),"cost":int(quote.cost),"fee":int(quote.fee),"goods_cost":int(quote.goods_cost)}
+ if int(quote.days)>0 and not town.is_empty(): Town.adjust_deliveries(town,[order],day)
+ coins-=int(quote.cost); spending+=int(quote.cost)
+ orders.append(order)
+ var text="Заказ из %s: %d монет. %s" % [place.name,int(quote.cost),"Груз уже у ворот лавки." if int(order.ready_day)<=day else "Прибудет утром дня %d." % int(order.ready_day)]
+ record(text)
+ return {"ok":true,"text":text,"uid":order.uid,"cost":order.cost}
+
 func order_delivery(id: String) -> String:
  if not can_work():
   return "Заказать поставку можно в торговый день."
@@ -1449,20 +1468,25 @@ func receive_order(uid: String) -> String:
    continue
   if int(order.ready_day)>day:
    return "Обоз ещё в пути."
-  var supplier: Dictionary = Production.lookup(Production.SUPPLIERS,order.supplier)
   var batch: Array = []
-  for id in supplier.stock:
-   var item: Dictionary = clean_item(id)
-   item.paid = ceili(float(supplier.cost)/maxi(1,supplier.stock.size()))
-   batch.append(item)
-  if not place_on_shelves(batch):
+  var manifest=Routes.manifest(order)
+  if manifest.is_empty(): return "Не удалось прочесть накладную. Оплаченный заказ сохранён."
+  for line in manifest:
+   if line.type!="item": continue
+   for n in range(int(line.qty)):
+    var item:Dictionary=clean_item(str(line.id))
+    item.paid=ceili(float(line.unit)*float(order.get("cost",1))/maxi(1,int(order.get("goods_cost",order.get("cost",1))))) if order.has("cargo") else int(line.unit)
+    batch.append(item)
+  if not batch.is_empty() and not place_on_shelves(batch):
    return "На полках тесно. Обоз подождёт, оплата не пропадёт."
   stock.append_array(batch)
-  for id in supplier.materials:
-   materials[id] = int(materials.get(id,0))+int(supplier.materials[id])
+  for line in manifest:
+   if line.type=="material": materials[line.id]=int(materials.get(line.id,0))+int(line.qty)
   orders.remove_at(i)
-  record("Принят обоз: %s. Товары и сырьё разобраны." % supplier.name)
-  return "Обоз принят: %s. Товары на полках, сырьё в кладовой." % supplier.name
+  var place=Routes.place(str(order.supplier))
+  var title:String=place.get("name",str(order.supplier))
+  record("Принят обоз: %s. Товары и сырьё разобраны." % title)
+  return "Обоз принят: %s. Товары на полках, сырьё в кладовой." % title
  return "Этот обоз уже принят."
 
 func save_to(path: String) -> bool:
@@ -1481,7 +1505,7 @@ func load_from(path: String) -> bool:
  if not FileAccess.file_exists(path):
   return false
  var data = restore_integers(JSON.parse_string(FileAccess.get_file_as_string(path)))
- if not data is Dictionary or not int(data.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,SAVE_VERSION]:
+ if not data is Dictionary or not int(data.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,SAVE_VERSION]:
   return false
  if not data.get("stock") is Array or not data.get("reputation") is Dictionary:
   return false

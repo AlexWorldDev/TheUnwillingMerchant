@@ -48,6 +48,8 @@ const UPGRADES = [
  {"id":"planters","name":"Стеллаж для горшков","cost":45,"max":3,"appeal":1,"description":"Два дополнительных горшка за уровень и немного зелёного уюта."},
  {"id":"supplies","name":"Торговое место у ворот","cost":100,"max":2,"appeal":0,"description":"Уровень 1: местные поставщики. Уровень 2: купеческий караван и редкости."}
 ]
+## Legacy prepaid bundles: preserve their manifests for existing saves.
+## The interactive map's itemised catalog lives in supply_routes.gd.
 const SUPPLIERS = [
  {"id":"farmer","name":"Двор крестьянской артели","level":1,"cost":30,"days":1,"stock":[],"materials":{"grain":8,"vegetable":8,"milk":5,"root":6,"salt":4},"description":"Мука, овощи, молоко, коренья и соль. Сырьё для кухни."},
  {"id":"herbalist","name":"Травница с Белого луга","level":1,"cost":32,"days":1,"stock":[],"materials":{"herb":8,"flower":6,"mushroom":5,"bottle":6},"description":"Травы, цветы, грибы и склянки для алхимии."},
