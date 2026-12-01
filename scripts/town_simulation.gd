@@ -358,7 +358,7 @@ static func decide(game,choice: String) -> Dictionary:
  else:
   e.step=step+1
   var r=random(t)
-  e.due=game.day+r.randi_range(2,5)
+  e.due=game.day+r.randi_range(int(d.get("delay",[2,5])[0]),int(d.get("delay",[2,5])[1]))
   remember_rng(t,r)
  e.last_words=text
  log_event(t,game.day,"%s · %s · %s" % [d.title,t.residents[actor].name,choice],"story",actor)
@@ -371,11 +371,12 @@ static func completed_trade(game,id: String):
  if id.is_empty(): return
  var e=entry_for(game.town,id,false)
  if e.is_empty(): return
+ var d=story_definition(e)
+ if game.visitor.get("item",{}).get("id","")!=d.item: return
  if not e.has("fulfilled"): e.fulfilled=[]
  if int(e.step) in e.fulfilled: return
  e.fulfilled.append(int(e.step))
  e.helped=true
- var d=story_definition(e)
  for faction in d.rep: game.change_rep(faction,int(d.rep[faction]))
  log_event(game.town,game.day,d.title+": договор исполнен настоящей сделкой.","story",int(game.visitor.person))
 
@@ -625,6 +626,8 @@ static func market_multiplier(t: Dictionary,item: Dictionary) -> float:
 
 static func adjust_deliveries(t: Dictionary,orders: Array,day: int):
  for order in orders:
+  # A new storm cannot send an already arrived, uncollected wagon away.
+  if int(order.ready_day)<day: continue
   if not order.has("town_delays"): order.town_delays=[]
   for e in t.get("events",[]):
    if e.state!="active" or str(e.id) in order.town_delays: continue

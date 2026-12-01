@@ -29,7 +29,8 @@ func _initialize():
  check(Portraits.ENTRIES.size()==160,"One hundred original citizens plus sixty reserve paintings must exist")
  var hashes:Dictionary={}
  for entry in Portraits.ENTRIES:
-  var image=Image.load_from_file(entry.asset)
+  var image=Image.new()
+  image.load_png_from_buffer(FileAccess.get_file_as_bytes(entry.asset))
   check(image!=null and image.get_size()==Vector2i(512,512),"Every citizen must have its own full-resolution512px sprite: "+str(entry.id))
   if image==null: continue
   image.convert(Image.FORMAT_RGBA8)
@@ -56,8 +57,9 @@ func _initialize():
      var action:String=d.action
      if action not in ["donate","lend"]:
       var before=g.coins
+      var served_before=g.served
       var result=g.choose_story("ask")
-      check(result.ok and result.conversation and e.step==stage and g.coins==before and g.served==stage,"Questions must reveal detail without spending, advancing or consuming visits")
+      check(result.ok and result.conversation and e.step==stage and g.coins==before and g.served==served_before,"Questions must reveal detail without spending, advancing or consuming visits")
       check(not T.words(g.town,g.visitor).contains("{") and not T.choices(g.town,g.visitor).any(func(c): return c.id=="ask"),"An answered question must persist and not repeat on this page")
      if help and action in ["donate","lend"]:
       var item=g.clean_item(d.item); loan_uid=str(item.uid) if loan_uid.is_empty() else loan_uid
@@ -65,10 +67,14 @@ func _initialize():
      var result=g.choose_story("help" if help else "decline")
      check(result.ok,"Each authored story action must work: "+d.id)
      if help and action=="trade":
-      check(g.visitor.type in ["buyer","seller"] and not e.helped,"A promised trade must not count before actual settlement")
-      T.completed_trade(g,d.id)
-      check(e.helped,"A settled story contract must record fulfillment")
-      g.visitor={}
+      check(g.visitor.type in ["buyer","seller"] and not int(e.step) in e.get("fulfilled",[]),"A promised trade must not count before actual settlement")
+      if g.visitor.type=="buyer":
+       var item=g.clean_item(d.item)
+       item.location="counter"; g.stock.append(item)
+       check(g.select_buyer_stock(item.uid),"A story customer must select a real item from our stock")
+      var paid=g.negotiate(int(g.visitor.offer))
+      check(paid.ok and e.helped and int(e.step) in e.fulfilled,"An actual settled trade must fulfill the story contract")
+      if not g.visitor.is_empty(): g.refuse()
     else:
      var result=g.choose_story("listen")
      check(result.ok and e.state=="finished","Both branches of every family arc must reach a saved ending")
@@ -82,6 +88,9 @@ func _initialize():
  check(orders[0].ready_day==6,"Long rains must delay real deliveries")
  T.adjust_deliveries(g.town,orders,3)
  check(orders[0].ready_day==6,"The same event must not repeatedly postpone an order forever")
+ var arrived=[{"supplier":"test","ready_day":1}]
+ T.adjust_deliveries(g.town,arrived,2)
+ check(arrived[0].ready_day==1,"A new crisis must not delay a wagon which already arrived before that morning")
  g=game(); var before=g.town.housing
  var r=T.random(g.town)
  T.apply_effects(g.town,r,2,{"housing":12,"food_output":8,"migrants":4,"education":.5},1,0)

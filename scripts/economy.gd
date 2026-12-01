@@ -1237,11 +1237,6 @@ func advance_day(open_immediately: bool=false):
  for job in jobs:
   if int(job.ready_day)<=day:
    ready_count += 1
- for order in orders:
-  if int(order.ready_day)<=day:
-   ready_count += 1
- if ready_count>0:
-  record("Готовых партий и прибывших поставок: %d. Заберите их у рабочих принадлежностей и ящика." % ready_count)
  var events = [
   ["В город прибыл отряд наёмников. Оружие подорожало.","Оружие"],
   ["В монастыре готовятся к празднику. Ищут реликвии.","Реликвии"],
@@ -1262,6 +1257,11 @@ func advance_day(open_immediately: bool=false):
   elif not str(town.pending_message).is_empty():
    record(town.pending_message)
    town.pending_message=""
+ for order in orders:
+  if int(order.ready_day)<=day:
+   ready_count += 1
+ if ready_count>0:
+  record("Готовых партий и прибывших поставок: %d. Заберите их у рабочих принадлежностей и ящика." % ready_count)
  if open_immediately:
   open_shop()
 

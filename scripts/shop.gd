@@ -2586,12 +2586,21 @@ func check_town_ui():
  game.next_visitor()
  dialogue=""
  refresh()
- await get_tree().create_timer(1.7).timeout
+ # Wait for the actual animated arrival and its deferred button rebuild.
+ # A wall-clock delay can expire during a slow high-resolution frame.
+ for frame in range(300):
+  await get_tree().process_frame
+  if customer_ready(): break
+ verify_item_debug(customer_ready(),"The named war representative must finish arriving before the donation can be clicked")
+ await get_tree().process_frame
  verify_item_debug(stage.get_node("LivingTownStreet").scene=="war","Civil war must change the view behind the real shop window")
  await snapshot("town-civil-war-screen")
  reply=stage.find_child("StoryChoice_militia",true,false)
  verify_item_debug(reply!=null,"The war must allow militia, government or neutral responses")
  await ui_click(reply.get_global_transform_with_canvas()*(reply.size*.5))
+ if not (game.stock.is_empty() and game.reputation.noble<=-30 and game.town.civil_side=="militia"):
+  print("TOWN_WAR_CLICK_DIAGNOSTIC: ",JSON.stringify({"stock":game.stock.map(func(i): return i.id),"noble":game.reputation.noble,"side":game.town.civil_side,"phase":customer_phase,"ready":customer_ready(),"visitor":game.visitor,"dialogue":dialogue}))
+  await snapshot("town-war-click-diagnostic-screen")
  verify_item_debug(game.stock.is_empty() and game.reputation.noble<=-30 and game.town.civil_side=="militia","The real militia button must consume the actual goods and produce opposing faction reactions")
  toggle_graphics_debug()
  var toggle=debug_panel.get_node("TownDebugToggle")
@@ -2603,6 +2612,21 @@ func check_town_ui():
  await ui_click(tab.get_global_transform_with_canvas()*(tab.size*.5))
  verify_item_debug(town_debug_panel.output.text.contains("Гражданская война"),"The hidden schedule and war decision must be inspectable in F8")
  await snapshot("town-debug-schedule-screen")
+ tab=town_debug_panel.find_child("TownTab_catalog",true,false)
+ await ui_click(tab.get_global_transform_with_canvas()*(tab.size*.5))
+ verify_item_debug(town_debug_panel.output.text.contains("150 семейных") and town_debug_panel.output.text.contains("100 городских"),"F8 must expose the complete expanded authored content bank")
+ town_debug_panel.query.text="Сундук с двумя замками"
+ town_debug_panel.update_text(true)
+ verify_item_debug(town_debug_panel.output.text.contains("broken_dowry") and not town_debug_panel.output.text.contains("[rings]"),"The full content bank must filter by a specific authored story")
+ await snapshot("town-expanded-story-catalog-screen")
+ town_debug_panel.query.text=""
+ tab=town_debug_panel.find_child("TownTab_portraits",true,false)
+ await ui_click(tab.get_global_transform_with_canvas()*(tab.size*.5))
+ verify_item_debug(town_debug_panel.gallery.visible and not town_debug_panel.output.visible and town_debug_panel.gallery_grid.get_child_count()==game.people().size(),"The F8 portrait gallery must show the real cast with names and original painted portraits")
+ await snapshot("town-painted-portrait-gallery-screen")
+ town_debug_panel.query.text=game.citizen(0).name
+ town_debug_panel.update_text(true)
+ verify_item_debug(town_debug_panel.gallery_grid.get_child_count()==1,"The portrait gallery must search actual citizens rather than reveal duplicates")
  set_town_debug_visible(false)
  # Actual painted assets must differ, with no recolour shader on either view.
  var candidates:Array=[0,1,6,18]
@@ -2621,6 +2645,20 @@ func check_town_ui():
  verify_item_debug(hashes.size()==candidates.size(),"Different citizens must use visibly different hand-painted people")
  game.visitor={}
  game.served=game.capacity
+ var street_script=preload("res://scripts/town_street.gd")
+ for scene_name in street_script.PLATES:
+  game.town.scene=scene_name
+  game.town.weather="rain" if scene_name=="late_rain" else ""
+  dialogue=""
+  refresh()
+  await get_tree().process_frame
+  await get_tree().process_frame
+  var street=stage.get_node("LivingTownStreet")
+  verify_item_debug(is_instance_valid(street.texture) and street.texture.texture.atlas.resource_path.contains("town-"+str(street_script.PLATES[scene_name][0])+"-v3.png"),"Each new city setting must load the correct imported art in the actual game: "+scene_name)
+  if scene_name in ["late_rain","market_boom","council_day","river_flood"]:
+   await get_tree().create_timer(1.5).timeout
+   await snapshot("town-expanded-"+scene_name+"-screen")
+ game.town.weather=""
  for scene_name in ["festival","plague","famine","burned","ghost"]:
   game.town.scene=scene_name
   dialogue=""
@@ -2632,7 +2670,7 @@ func check_town_ui():
  closed=old_closed
  selected_trade_uid=""
  refresh()
- print("TOWN_UI_OK: empty→met-only acquaintances, real family choices and money, real war donations, changed street, F8 population and schedule, distinct appearances and five crisis backgrounds")
+ print("TOWN_UI_OK: met-only acquaintances, family choices, real war donations, searchable150/100 catalog, painted citizen gallery, distinct originals,24 new imported street views and five crisis backgrounds")
 
 func haggle_ui_fixture(seed_value: int) -> Economy:
  var value=cash_ui_fixture(true)
