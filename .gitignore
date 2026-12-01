@@ -1,0 +1,45 @@
+# Godot regenerates its imported-resource cache locally.
+/.godot/
+/build/
+/export_templates/
+
+# Keep authoring scripts and content definitions, not downloaded programs,
+# local saves, raw generation batches, authentication state or diagnostics.
+/Tools/*
+!/Tools/.gdignore
+!/Tools/*.gd
+!/Tools/*.gd.uid
+!/Tools/*.py
+!/Tools/*.ps1
+!/Tools/TownSource/
+/Tools/TownSource/*
+!/Tools/TownSource/*.json
+/Tools/TownSource/reserve-copy.json
+
+# Generated visual checks, transient saves and logs are not test sources.
+/tests/*.png
+/tests/*.png.import
+/tests/*.json
+/tests/*.md5
+*.tmp
+*.log
+*.bak
+__pycache__/
+*.pyc
+
+# Local editor state and credentials.
+/.vscode/
+/.idea/
+/.codex/
+/.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+/id_rsa
+/id_ed25519
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,3547 @@
+[
+  {
+    "id": "long_rains",
+    "title": "Недели дождя",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "late_rain",
+    "line": "Дождь идёт так долго, что стены в нижних дворах не просыхают. Семья {family} переставляет постели подальше от сырого угла.",
+    "effects": {
+      "food_output_mult": -0.25,
+      "income_mult": -0.1,
+      "delivery_delay": 2,
+      "weather": "rain",
+      "market": {
+        "Еда": 1.15
+      }
+    },
+    "aid_text": "Передать ткань и еду пострадавшим",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не обещать помощь сейчас",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "early_snow",
+    "title": "Снег до окончания жатвы",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "early_snow",
+    "line": "Снег лёг раньше, чем убрали последнее поле. {b} собирает людей спасти хотя бы часть урожая и просит тёплые вещи.",
+    "effects": {
+      "food_output_mult": -0.35,
+      "income_mult": -0.05,
+      "cold": 0.7,
+      "weather": "snow",
+      "market": {
+        "Ткани": 1.3
+      }
+    },
+    "aid_text": "Передать тёплые вещи и еду работникам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Поберечь свой запас",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "spring_thaw",
+    "title": "Талая вода в погребах",
+    "role": "artisan",
+    "chance": 0.14,
+    "scene": "spring_thaw",
+    "line": "Талая вода идёт прямо в погреба. Во дворе семьи {family} строят настилы, пока продукты не оказались в общей луже.",
+    "effects": {
+      "damage": 0.18,
+      "housing": -8,
+      "food": -50,
+      "illness": 0.002,
+      "weather": "rain"
+    },
+    "aid_text": "Помочь припасами для общей работы",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить семье её собственный двор",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "dry_heat",
+    "title": "Жара над пустыми бочками",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "dry_heat",
+    "line": "Бочки с водой пустеют раньше полудня. За доставку спорят даже добрые соседи; {b} предлагает общий запас для слабых.",
+    "effects": {
+      "food_output_mult": -0.45,
+      "weather": "dust",
+      "market": {
+        "Еда": 1.3,
+        "Зелья": 1.1
+      }
+    },
+    "aid_text": "Передать еду общим водоносам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в общем запасе",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "locust_haze",
+    "title": "Тёмная полоса над полем",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "locust_haze",
+    "line": "Над полями идёт полоса саранчи. Спасти всё не получится, но можно помочь семьям, чей запас пропадёт первым.",
+    "effects": {
+      "food": -180,
+      "food_output_mult": -0.18,
+      "market": {
+        "Еда": 1.35
+      }
+    },
+    "aid_text": "Отдать часть еды для пострадавших дворов",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить припасы своей лавке",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "river_ice",
+    "title": "Лёд вместо переправы",
+    "role": "broker",
+    "chance": 0.12000000000000001,
+    "scene": "river_freeze",
+    "line": "Река встала, но лёд ещё не держит телеги. Поставки ждут на другом берегу, а возчики ночуют у воды.",
+    "effects": {
+      "food_output_mult": -0.35,
+      "income_mult": -0.05,
+      "cold": 0.7,
+      "weather": "snow",
+      "market": {
+        "Ткани": 1.3
+      }
+    },
+    "aid_text": "Передать еду и тёплые вещи возчикам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не рисковать запасами ради переправы",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "blossom_frost",
+    "title": "Мороз в цветущем саду",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "early_snow",
+    "line": "Ночной мороз прошёл по цветущим садам. Семьи ещё надеются на часть урожая, но уже ищут, чем заменить потерянное.",
+    "effects": {
+      "food_output_mult": -0.45,
+      "weather": "dust",
+      "market": {
+        "Еда": 1.3,
+        "Зелья": 1.1
+      }
+    },
+    "aid_text": "Помочь семьям сохранить рабочий запас",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не брать на себя чужой урожай",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "grain_weevils",
+    "title": "Жучки в амбаре",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "empty_market",
+    "line": "В амбаре обнаружили испорченное зерно. Управляющий хочет молчать, а {b} просит перебрать запас при всех, пока его не раздали.",
+    "effects": {
+      "food": -180,
+      "food_output_mult": -0.18,
+      "market": {
+        "Еда": 1.35
+      }
+    },
+    "aid_text": "Поддержать открытую переборку припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в хозяйский амбар",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "salt_shortage",
+    "title": "Соль дороже соли",
+    "role": "broker",
+    "chance": 0.1,
+    "scene": "empty_market",
+    "line": "Обоз с солью не дошёл. Запасы берегут, торговцы поднимают цену, и бедным дворам всё труднее сохранить продукты на зиму.",
+    "effects": {
+      "delivery_delay": 3,
+      "income_mult": -0.2,
+      "food_output_mult": -0.1,
+      "market": {
+        "Еда": 1.2
+      }
+    },
+    "aid_text": "Передать еду самым уязвимым семьям",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Продолжать обычную торговлю",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "iron_shortage",
+    "title": "Железо на исходе",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "empty_market",
+    "line": "Кузнецы разбирают старые вещи на металл. Нового железа мало, заказы дорожают, а работать старым инструментом опасно.",
+    "effects": {
+      "income_mult": -0.15,
+      "delivery_delay": 1,
+      "market": {
+        "Оружие": 1.3,
+        "Инструменты": 1.3
+      }
+    },
+    "aid_text": "Передать инструмент на общую починку",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить инструмент своей лавке",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "axe",
+      "scales",
+      "lantern",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "wool_abundance",
+    "title": "Большой привоз шерсти",
+    "role": "artisan",
+    "chance": 0.14,
+    "scene": "market_boom",
+    "line": "В город привезли много хорошей шерсти. Ткачи зовут соседей на общий закуп, чтобы большая партия не досталась одному богатому дому.",
+    "effects": {
+      "food": 180,
+      "food_output_mult": 0.1,
+      "prosperity": 3,
+      "weather": "leaves",
+      "market": {
+        "Еда": 0.82
+      }
+    },
+    "aid_text": "Поддержать общий запас мастерских",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в совместной покупке",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "healer_fair",
+    "title": "Съезд лекарей",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "market_boom",
+    "line": "На ярмарку приехали лекари и торговцы настоями. Есть чему поучиться и чему не поверить. {b} хочет устроить открытый обмен записями.",
+    "effects": {
+      "prosperity_daily": 0.2,
+      "income_mult": 0.15,
+      "market": {
+        "Еда": 1.1,
+        "Редкости": 0.95
+      }
+    },
+    "aid_text": "Помочь общему столу лекарей припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть приезжие торгуют сами",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "coin_debasement",
+    "title": "Монета стала легче",
+    "role": "wealthy",
+    "chance": 0.1,
+    "scene": "council_day",
+    "line": "Новые монеты легче прежних. Цены начали спорить с кошельками, а люди ругают друг друга вместо тех, кто меняет чеканку.",
+    "effects": {
+      "wealth_tax": 0.08,
+      "market": {
+        "*": 1.15
+      }
+    },
+    "aid_text": "Поддержать открытый пересчёт при менялах",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в спор о чеканке",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "weights_reform",
+    "title": "Единая мера",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "council_day",
+    "line": "Совет вводит одну меру для всего города. Старые приборы ещё хорошие, но без проверки их собираются запретить.",
+    "effects": {
+      "prosperity": 2,
+      "income_mult": 0.05,
+      "market": {
+        "Редкости": 0.95
+      }
+    },
+    "aid_text": "Передать приборы на общую сверку",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть совет проверяет за свой счёт",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "axe",
+      "scales",
+      "lantern",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "caravan_loss",
+    "title": "Обоз, которого не дождались",
+    "role": "broker",
+    "chance": 0.14,
+    "scene": "empty_market",
+    "line": "С тракта пришли пустые телеги. Часть груза пропала в дороге, несколько семей остались без обещанного заработка.",
+    "effects": {
+      "delivery_delay": 3,
+      "income_mult": -0.2,
+      "food_output_mult": -0.1,
+      "market": {
+        "Еда": 1.2
+      }
+    },
+    "aid_text": "Передать еду семьям возчиков",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не покрывать чужую поездку",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "port_reopens",
+    "title": "Снова открытая пристань",
+    "role": "broker",
+    "chance": 0.16,
+    "scene": "shipyard_work",
+    "line": "Пристань снова принимает суда. Работы много, но первым прибывшим нужны жильё, еда и честные договоры.",
+    "effects": {
+      "prosperity_daily": 0.2,
+      "income_mult": 0.15,
+      "market": {
+        "Еда": 1.1,
+        "Редкости": 0.95
+      }
+    },
+    "aid_text": "Помочь первому общему рабочему столу",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить устройство пристани хозяевам",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "farmed_tax",
+    "title": "Подать отдана сборщику",
+    "role": "wealthy",
+    "chance": 0.1,
+    "scene": "council_day",
+    "line": "Сбор подати отдали частному человеку. Он обещал казне много и теперь требует с дворов ещё больше. Семья {family} уже получила новый счёт.",
+    "effects": {
+      "wealth_tax": 0.15,
+      "income_mult": -0.1,
+      "prosperity": -2
+    },
+    "aid_text": "Помочь общему прошению припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не спорить со сборщиком",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "road_tolls",
+    "title": "Спор о дорожных сборах",
+    "role": "broker",
+    "chance": 0.12000000000000001,
+    "scene": "road_repair",
+    "line": "На одной дороге появились две заставы с разными хозяевами. Возчики спорят, кому платить, а продукты стоят на телегах.",
+    "effects": {
+      "delivery_delay": 3,
+      "income_mult": -0.2,
+      "food_output_mult": -0.1,
+      "market": {
+        "Еда": 1.2
+      }
+    },
+    "aid_text": "Поддержать возчиков общими припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в споре застав",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "new_census",
+    "title": "Перепись живых дворов",
+    "role": "wealthy",
+    "chance": 0.14,
+    "scene": "council_day",
+    "line": "Началась перепись. В одних дворах забыли умерших, в других не записали новорождённых. От списка зависят будущие сборы и помощь.",
+    "effects": {
+      "prosperity": 1,
+      "market": {
+        "Книги": 1.1
+      }
+    },
+    "aid_text": "Помочь открытой сверке дворов",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в переписные книги",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "debt_pause",
+    "title": "Передышка должникам",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "council_day",
+    "line": "Совет обсуждает короткую отсрочку по долгам после тяжёлого сезона. Кредиторы боятся потерять своё, семьи — лишиться дома раньше новой работы.",
+    "effects": {
+      "health_bonus": 2,
+      "prosperity": 3,
+      "income_mult": 0.05
+    },
+    "aid_text": "Поддержать запас для нуждающихся семей",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить расчёты без отсрочки",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "levy_roll",
+    "title": "Имена в наборном списке",
+    "role": "guard",
+    "chance": 0.1,
+    "scene": "levy_muster",
+    "line": "Принесли наборный список. Из нескольких дворов забирают единственного работника. {b} собирает помощь тем, кто останется дома.",
+    "effects": {
+      "income_mult": -0.25,
+      "departures": 3,
+      "food": -60
+    },
+    "aid_text": "Передать снаряжение отряду",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не поддерживать ни один сбор",
+    "aid_rep": {
+      "guard": 14,
+      "noble": 12,
+      "town": -12
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "dagger",
+      "crossbow",
+      "axe",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": -10
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "prison_exchange",
+    "title": "Обмен пленными",
+    "role": "guard",
+    "chance": 0.12000000000000001,
+    "scene": "levy_muster",
+    "line": "Готовится обмен пленными. Родные приносят старые письма и приметы, чтобы в списках не потеряли тех, кто давно не подавал голоса.",
+    "effects": {
+      "returnees": 6,
+      "food": -25,
+      "prosperity": 3
+    },
+    "aid_text": "Передать еду для дороги возвращающимся",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в обмен",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "royal_audit",
+    "title": "Проверка казённых книг",
+    "role": "wealthy",
+    "chance": 0.14,
+    "scene": "council_day",
+    "line": "В город приехали проверяющие. Честные люди радуются, пока не понимают, сколько старых расписок придётся найти самому.",
+    "effects": {
+      "prosperity": 2,
+      "income_mult": 0.05,
+      "market": {
+        "Редкости": 0.95
+      }
+    },
+    "aid_text": "Помочь общему разбору книг",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не передавать городские дела проверяющим",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "serf_petition",
+    "title": "Общее прошение зависимых дворов",
+    "role": "poor",
+    "chance": 0.16,
+    "scene": "council_day",
+    "line": "Несколько семей подают общее прошение о выкупе из зависимости. Поодиночке их не слушали. Теперь решают, кто подпишется открыто.",
+    "effects": {
+      "prosperity": 1,
+      "market": {
+        "Книги": 1.1
+      }
+    },
+    "aid_text": "Поддержать семьи едой на время разбирательства",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не подписываться под общим делом",
+    "aid_rep": {
+      "guild": 16,
+      "town": 12,
+      "noble": -15,
+      "guard": -5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4,
+      "freedom_discount": 40
+    }
+  },
+  {
+    "id": "guild_stoppage",
+    "title": "Мастерские закрыли двери",
+    "role": "artisan",
+    "chance": 0.1,
+    "scene": "guild_strike",
+    "line": "Мастерские встали из-за нового сбора. Люди готовы потерять дневную плату, но не знают, сколько выдержат семьи.",
+    "effects": {
+      "income_mult": -0.3,
+      "food_output_mult": -0.05,
+      "market": {
+        "Инструменты": 1.25,
+        "Ткани": 1.2
+      }
+    },
+    "aid_text": "Передать еду бастующим мастерским",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить спор старшинам",
+    "aid_rep": {
+      "guild": 16,
+      "town": 12,
+      "noble": -15,
+      "guard": -5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "weavers_walkout",
+    "title": "Ткачи вышли во двор",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "guild_strike",
+    "line": "Ткачам снизили оплату уже после сдачи ткани. Станки замолчали. {b} собирает общий стол, чтобы люди могли не возвращаться из голода.",
+    "effects": {
+      "income_mult": -0.3,
+      "food_output_mult": -0.05,
+      "market": {
+        "Инструменты": 1.25,
+        "Ткани": 1.2
+      }
+    },
+    "aid_text": "Поддержать ткачей припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в споре об оплате",
+    "aid_rep": {
+      "guild": 16,
+      "town": 12,
+      "noble": -15,
+      "guard": -5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "field_levy",
+    "title": "Людей забирают с полей",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "levy_muster",
+    "line": "Военный сбор пришёл во время полевых работ. Уходят те, кто должен был собирать запас на зиму. Оставшимся нужна помощь уже сейчас.",
+    "effects": {
+      "income_mult": -0.25,
+      "departures": 3,
+      "food": -60
+    },
+    "aid_text": "Передать припасы уходящим",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не поддерживать военный сбор",
+    "aid_rep": {
+      "guard": 14,
+      "noble": 12,
+      "town": -12
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "dagger",
+      "crossbow",
+      "axe",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": -10
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "garrison_mutiny",
+    "title": "Караул требует жалованье",
+    "role": "guard",
+    "chance": 0.16,
+    "scene": "mutiny_street",
+    "line": "Гарнизону давно не платят. Одни закрыли ворота, другие боятся, что спор о деньгах обернётся грабежом собственных соседей.",
+    "effects": {
+      "violence": 0.004,
+      "income_mult": -0.15,
+      "damage": 0.1,
+      "weather": "smoke"
+    },
+    "aid_text": "Передать еду караулу до переговоров",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не снабжать недовольный отряд",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "noble_feud",
+    "title": "Два господских знамени",
+    "role": "wealthy",
+    "chance": 0.1,
+    "scene": "war",
+    "line": "Два знатных дома перегородили дороги друг другу. Платят за их гордость пока возчики, ремесленники и семьи у застав.",
+    "effects": {
+      "delivery_delay": 5,
+      "food_output_mult": -0.3,
+      "income_mult": -0.2,
+      "violence": 0.003
+    },
+    "aid_text": "Поддержать общий запас для горожан",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в спор господ",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "border_alarm",
+    "title": "Вести с пограничной дороги",
+    "role": "guard",
+    "chance": 0.12000000000000001,
+    "scene": "levy_muster",
+    "line": "На пограничной дороге неспокойно. Отряды проходят через город, обозы ждут проверки. {b} ищет помощь семьям тех, кто ушёл в дозор.",
+    "effects": {
+      "delivery_delay": 5,
+      "food_output_mult": -0.3,
+      "income_mult": -0.2,
+      "violence": 0.003
+    },
+    "aid_text": "Передать припасы на общую дорогу",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не включаться в пограничные дела",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "bandit_pardon",
+    "title": "Помилование людей с тракта",
+    "role": "broker",
+    "chance": 0.14,
+    "scene": "council_day",
+    "line": "Часть разбойников обещает сложить оружие в обмен на помилование. Потерпевшие требуют ответа, а город устал жить с закрытыми дорогами.",
+    "effects": {
+      "prosperity": -3,
+      "income_mult": -0.05,
+      "violence": 0.001,
+      "market": {
+        "Реликвии": 1.25
+      }
+    },
+    "aid_text": "Поддержать открытые переговоры припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в помиловании",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "peace_table",
+    "title": "Стол для перемирия",
+    "role": "guard",
+    "chance": 0.16,
+    "scene": "council_day",
+    "line": "Представители враждующих сторон садятся за один стол. Люди не верят обещаниям, но очень хотят хотя бы безопасной дороги для хлеба.",
+    "effects": {
+      "health_bonus": 2,
+      "prosperity": 3,
+      "income_mult": 0.05
+    },
+    "aid_text": "Передать еду к столу переговоров",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Дождаться настоящего результата",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "housing_tents",
+    "title": "Палатки у городского рва",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "refugee_camp",
+    "line": "Новые семьи живут у рва в палатках. Одни горожане предлагают пустить их во дворы, другие уже считают, насколько меньше станет еды.",
+    "effects": {
+      "migrants": 5,
+      "housing": -2,
+      "food": -35,
+      "income_mult": 0.03
+    },
+    "aid_text": "Передать запас временным жильцам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не брать на себя новые семьи",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    },
+    "requires": {
+      "population": 110
+    }
+  },
+  {
+    "id": "orphan_shelter",
+    "title": "Дети без своего двора",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "refugee_camp",
+    "line": "В приют приводят детей из разорённых мест. Места мало, а записывать их как безымянных приезжих проще, чем искать родных.",
+    "effects": {
+      "housing": 6,
+      "food": -20,
+      "health_bonus": 1
+    },
+    "aid_text": "Помочь приюту припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть приют справляется своими силами",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "returning_families",
+    "title": "Дорога обратно домой",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "new_houses",
+    "line": "Семьи возвращаются после долгого отсутствия. Одни дома пустуют, в других уже живут люди. {b} просит начать с временного жилья, а не с выселений.",
+    "effects": {
+      "returnees": 6,
+      "food": -25,
+      "prosperity": 3
+    },
+    "aid_text": "Помочь временному общему столу",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить спор прежним и новым жильцам",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "work_settlement",
+    "title": "Слобода мастеровых",
+    "role": "artisan",
+    "chance": 0.16,
+    "scene": "new_houses",
+    "line": "Приехали мастеровые с родными и инструментом. Они готовы работать, но работы, жилья и еды не прибавляется от одного желания остаться.",
+    "effects": {
+      "migrants": 5,
+      "housing": -2,
+      "food": -35,
+      "income_mult": 0.03
+    },
+    "aid_text": "Поддержать первое общее хозяйство",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не поощрять новый приток людей",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "wedding_week",
+    "title": "Неделя свадеб",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "procession",
+    "line": "В городе сразу несколько свадеб. За радостью уже видны будущие расходы: новые комнаты, маленькие хозяйства и дети, которых ждут семьи.",
+    "effects": {
+      "pregnancies": 0.3,
+      "prosperity": 3
+    },
+    "aid_text": "Передать еду на общий свадебный стол",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в общих расходах",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "children_home",
+    "title": "Дом для тех, кому тесно",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "new_houses",
+    "line": "Договорились открыть общий дом для семей с маленькими детьми. Теперь спорят, кто первым получит место и кто будет готовить всем.",
+    "effects": {
+      "housing": 6,
+      "food": -20,
+      "health_bonus": 1
+    },
+    "aid_text": "Помочь дому припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не обещать участие в общем доме",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "burial_yard",
+    "title": "Места за старой стеной",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "ghost",
+    "line": "Старое кладбище переполнено. Родные не хотят превращать последнее место близкого человека в спор о плате и очереди.",
+    "effects": {
+      "prosperity": -2,
+      "income_mult": -0.02
+    },
+    "aid_text": "Помочь семьям устроить общее прощание",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в кладбищенском споре",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    },
+    "requires": {
+      "deaths": 3
+    }
+  },
+  {
+    "id": "common_well",
+    "title": "Новый общий колодец",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "road_repair",
+    "line": "Решили копать общий колодец. Пока люди работают, старые водоносы боятся потерять заработок, а бедные семьи ждут простой воды рядом с домом.",
+    "effects": {
+      "housing": 10,
+      "income_mult": 0.1,
+      "prosperity": 4
+    },
+    "aid_text": "Передать припасы рабочим",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в новой стройке",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "housing": 3,
+      "food": 10,
+      "food_output": 2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "pilgrim_season",
+    "title": "Сезон паломников",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "procession",
+    "line": "Через город идут паломники. В домах прибавилось гостей, свечей и разговоров; цены на ночлег тоже растут быстрее радушия.",
+    "effects": {
+      "prosperity_daily": 0.1,
+      "market": {
+        "Реликвии": 1.2,
+        "Утварь": 1.1
+      }
+    },
+    "aid_text": "Передать еду общему постоялому двору",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть каждый двор принимает гостей сам",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "relic_day",
+    "title": "День большого шествия",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "procession",
+    "line": "Готовят шествие со святыней. Одним важно участие, другим — чтобы за праздничными сборами не забыли тех, кто не может выйти из дома.",
+    "effects": {
+      "prosperity_daily": 0.1,
+      "market": {
+        "Реликвии": 1.2,
+        "Утварь": 1.1
+      }
+    },
+    "aid_text": "Передать припасы для тех, кто остаётся дома",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в расходах шествия",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "heresy_rumour",
+    "title": "Опасное слово на площади",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "night_watch",
+    "line": "После проповеди людей начали обвинять друг друга в неверии. {b} просит сначала выслушать слова целиком, пока соседская ссора не стала доносом.",
+    "effects": {
+      "prosperity": -3,
+      "income_mult": -0.05,
+      "violence": 0.001,
+      "market": {
+        "Реликвии": 1.25
+      }
+    },
+    "aid_text": "Поддержать спокойный общий разбор",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не становиться между спорящими",
+    "aid_rep": {
+      "church": -10,
+      "town": 12,
+      "guild": 5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "chapel_split",
+    "title": "Две общины у одной двери",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "procession",
+    "line": "Община раскололась из-за нового служителя. Даже общий запас для бедных теперь хотят разделить по тому, кто куда ходит.",
+    "effects": {
+      "prosperity": -3,
+      "income_mult": -0.05,
+      "violence": 0.001,
+      "market": {
+        "Реликвии": 1.25
+      }
+    },
+    "aid_text": "Передать еду общему запасу без разделения",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть каждая община помогает своим",
+    "aid_rep": {
+      "church": -10,
+      "town": 12,
+      "guild": 5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "summer_feast",
+    "title": "Летний стол на площади",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "market_boom",
+    "line": "На площади готовят большой летний ужин. Люди просят не делать его соревнованием богатых домов, а оставить место каждому двору.",
+    "effects": {
+      "prosperity_daily": 0.35,
+      "income_mult": 0.12,
+      "food": -30,
+      "weather": "confetti",
+      "market": {
+        "Украшения": 1.25
+      }
+    },
+    "aid_text": "Помочь общему столу едой",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить праздник устроителям",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "theatre_wagons",
+    "title": "Повозки странствующих актёров",
+    "role": "broker",
+    "chance": 0.12000000000000001,
+    "scene": "market_boom",
+    "line": "В город приехали актёры. Детям интересно, взрослые спорят о приличии, хозяева комнат — о залоге. {b} ищет место для открытого представления.",
+    "effects": {
+      "prosperity_daily": 0.35,
+      "income_mult": 0.12,
+      "food": -30,
+      "weather": "confetti",
+      "market": {
+        "Украшения": 1.25
+      }
+    },
+    "aid_text": "Передать припасы общему представлению",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в приезжем театре",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "school_permission",
+    "title": "Разрешение на городскую школу",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "council_day",
+    "line": "Школе готовы дать место, если город возьмёт часть расходов на себя. Родители спорят, чьи дети смогут учиться, а чьи снова останутся работать.",
+    "effects": {
+      "education": 0.08,
+      "income_mult": 0.08,
+      "prosperity": 4
+    },
+    "aid_text": "Помочь общему школьному запасу",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не брать на себя школьные расходы",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "book",
+      "ink",
+      "candles"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "education": 0.2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "burning_books",
+    "title": "Книги несут на площадь",
+    "role": "wealthy",
+    "chance": 0.16,
+    "scene": "mutiny_street",
+    "line": "Некоторые книги объявили опасными и велели сдать. Писари боятся возражать, а хозяева уже прячут не только спорное, но вообще всё написанное.",
+    "effects": {
+      "destroy_kind": "Книги",
+      "prosperity": -6,
+      "income_mult": -0.05,
+      "market": {
+        "Книги": 1.3
+      },
+      "weather": "ash"
+    },
+    "aid_text": "Помочь сохранить книги для открытого разбора",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в распоряжение",
+    "aid_rep": {
+      "church": -10,
+      "town": 12,
+      "guild": 5
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "winter_cough",
+    "title": "Кашель в тесных комнатах",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "fever_quarter",
+    "line": "В тесных комнатах много больных. Семьи устают и от заботы, и от потери заработка. {b} собирает еду для тех, кто сидит дома.",
+    "effects": {
+      "illness": 0.007,
+      "health_loss": 1,
+      "income_mult": -0.2,
+      "weather": "fog",
+      "market": {
+        "Зелья": 1.3
+      }
+    },
+    "aid_text": "Передать еду и полезные припасы семьям",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не обещать помощь сейчас",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "well_sickness",
+    "title": "Беда у нижнего колодца",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "spring_thaw",
+    "line": "У нижнего колодца люди стали болеть чаще. Пока проверяют воду, её приходится возить издалека, и бедным дворам особенно тяжело.",
+    "effects": {
+      "illness": 0.004,
+      "food_output_mult": -0.1,
+      "food": -60
+    },
+    "aid_text": "Поддержать общий подвоз чистой воды",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть каждый двор решает сам",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "cattle_fever",
+    "title": "Болезнь на скотном дворе",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "empty_market",
+    "line": "На скотных дворах беда. Молока и мяса стало меньше, корм расходуется впустую, а семьи боятся потерять целый год работы.",
+    "effects": {
+      "food_output_mult": -0.35,
+      "income_mult": -0.15,
+      "market": {
+        "Еда": 1.4
+      }
+    },
+    "aid_text": "Передать еду пострадавшим дворам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не покрывать потери хозяйств",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "healers_dispute",
+    "title": "Лекари закрыли приём",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "fever_quarter",
+    "line": "Лекарям задерживают оплату за помощь бедным. Они спорят с управлением, а семьи боятся оказаться залогом в чужом расчёте.",
+    "effects": {
+      "illness": 0.003,
+      "income_mult": -0.1,
+      "market": {
+        "Зелья": 1.4
+      }
+    },
+    "aid_text": "Помочь семьям и посредникам припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в расчёты с лекарями",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "harvest_exhaustion",
+    "title": "Люди без выходного",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "granary_open",
+    "line": "Жатву стараются закончить любой ценой. Люди валятся от усталости и скрывают слабость, потому что дома ждут плату за каждый день.",
+    "effects": {
+      "illness": 0.007,
+      "health_loss": 1,
+      "income_mult": -0.2,
+      "weather": "fog",
+      "market": {
+        "Зелья": 1.3
+      }
+    },
+    "aid_text": "Передать еду для короткой передышки",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в порядок работы",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "fever_shelter",
+    "title": "Временный дом больных",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "fever_quarter",
+    "line": "Для больных открывают отдельный дом. Родным важно не только место, но и чтобы люди там не остались без еды, света и знакомых лиц.",
+    "effects": {
+      "housing": 6,
+      "food": -20,
+      "health_bonus": 1
+    },
+    "aid_text": "Помочь временному дому припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не брать на себя содержание дома",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "herb_hoard",
+    "title": "Запасы за закрытой дверью",
+    "role": "broker",
+    "chance": 0.14,
+    "scene": "empty_market",
+    "line": "Торговцы держат нужные настои до новой цены. Одни называют это осторожностью, другие видят, кто не может ждать ещё неделю.",
+    "effects": {
+      "illness": 0.003,
+      "income_mult": -0.1,
+      "market": {
+        "Зелья": 1.4
+      }
+    },
+    "aid_text": "Передать свои припасы тем, кто ждёт помощи",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в торговый запас",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "recovery_days",
+    "title": "Неделя возвращения к работе",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "rebuilding",
+    "line": "После тяжёлых дней люди снова выходят из домов. Сил пока мало, а долги уже зовут к обычному темпу. {b} собирает поддержку на переходную неделю.",
+    "effects": {
+      "health_bonus": 2,
+      "prosperity": 3,
+      "income_mult": 0.05
+    },
+    "aid_text": "Помочь общему столу возвращающихся",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить людям их обычный заработок",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "warehouse_blaze",
+    "title": "Пожар на складах",
+    "role": "broker",
+    "chance": 0.1,
+    "scene": "storm_damage",
+    "line": "Горят складские ряды. Люди выносят не только товар, но и мешки с семейными сбережениями. Нужны помощь и место для спасённого.",
+    "effects": {
+      "damage": 0.25,
+      "housing": -15,
+      "food": -40,
+      "wealth_tax": 0.05,
+      "weather": "ash",
+      "violence": 0.003
+    },
+    "aid_text": "Передать припасы на общую помощь",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Сначала защитить свою лавку",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "bridge_fall",
+    "title": "Обвал у старого моста",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "landslide",
+    "line": "Старый мост не выдержал груза. Люди живы, но дорога стоит, а несколько дворов оказались отрезаны от обычной работы.",
+    "effects": {
+      "damage": 0.12,
+      "delivery_delay": 3,
+      "housing": -10,
+      "income_mult": -0.1
+    },
+    "aid_text": "Поддержать рабочую группу припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить починку дорожному хозяину",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "hillside_slip",
+    "title": "Земля сошла со склона",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "landslide",
+    "line": "После дождя со склона сошла земля. Несколько дворов разгребают двери и ищут, куда сложить спасённое до нового дождя.",
+    "effects": {
+      "damage": 0.12,
+      "delivery_delay": 3,
+      "housing": -10,
+      "income_mult": -0.1
+    },
+    "aid_text": "Передать припасы пострадавшим дворам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не брать на себя помощь сейчас",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "broken_dam",
+    "title": "Вода из прорванной запруды",
+    "role": "artisan",
+    "chance": 0.16,
+    "scene": "river_flood",
+    "line": "Запруду прорвало. У мельницы ещё спорят о вине, а ниже по реке люди уже поднимают вещи на чердаки.",
+    "effects": {
+      "damage": 0.18,
+      "housing": -8,
+      "food": -50,
+      "illness": 0.002,
+      "weather": "rain"
+    },
+    "aid_text": "Передать еду и ткань тем, кто у воды",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть владельцы запруды отвечают сами",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "windstorm",
+    "title": "Ночь сорванных крыш",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "storm_damage",
+    "line": "За одну ночь ветер раскрыл несколько крыш. На рассвете люди ищут родных и вещи, а не виноватых, но ненадолго — скоро начнутся счета.",
+    "effects": {
+      "damage": 0.12,
+      "housing": -8,
+      "weather": "rain",
+      "delivery_delay": 2
+    },
+    "aid_text": "Помочь дворам общими припасами",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Поберечь имущество своей лавки",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "lightning_fire",
+    "title": "Молния над мастерскими",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "storm_damage",
+    "line": "Молния ударила в ремесленный ряд. После дождя остались мокрые инструменты и тлеющие балки. Рабочим нужно чем-то жить, пока чинят помещения.",
+    "effects": {
+      "damage": 0.25,
+      "housing": -15,
+      "food": -40,
+      "wealth_tax": 0.05,
+      "weather": "ash",
+      "violence": 0.003
+    },
+    "aid_text": "Поддержать пострадавшие мастерские",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не оплачивать чужой ремонт",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "low_quarter_water",
+    "title": "Вода в нижнем квартале",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "river_flood",
+    "line": "В нижнем квартале вода стоит в комнатах. Родные перебираются друг к другу, и даже у тех, кого не затопило, теперь не хватает места и еды.",
+    "effects": {
+      "damage": 0.18,
+      "housing": -8,
+      "food": -50,
+      "illness": 0.002,
+      "weather": "rain"
+    },
+    "aid_text": "Передать запас временным жильцам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть дворы договариваются без лавки",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "burned_mills",
+    "title": "Пустое место у мельниц",
+    "role": "common",
+    "chance": 0.16,
+    "scene": "burned",
+    "line": "У мельничных дворов пожар уничтожил часть запаса. Поля ещё есть, но превращать зерно в хлеб теперь труднее и дороже.",
+    "effects": {
+      "food": -180,
+      "food_output_mult": -0.18,
+      "market": {
+        "Еда": 1.35
+      }
+    },
+    "aid_text": "Поддержать общий запас до починки",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не покрывать потери мельников",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "new_mill",
+    "title": "Первая мука новой мельницы",
+    "role": "artisan",
+    "chance": 0.1,
+    "scene": "granary_open",
+    "line": "Новая мельница готовится принять первое зерно. Это работа и хлеб для многих, если запуск не утонет в спорах о том, кому идти первым.",
+    "effects": {
+      "food_output": 10,
+      "food": 50,
+      "income_mult": 0.05,
+      "prosperity": 3
+    },
+    "aid_text": "Передать еду рабочим первого запуска",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть хозяева запускают сами",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "housing": 3,
+      "food": 10,
+      "food_output": 2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "irrigation_work",
+    "title": "Вода на сухие грядки",
+    "role": "common",
+    "chance": 0.12000000000000001,
+    "scene": "road_repair",
+    "line": "Соседи роют канавы к огородам. Работы много, обещаний ещё больше, но если успеть, запас будет не только у богатых дворов.",
+    "effects": {
+      "food_output": 10,
+      "food": 50,
+      "income_mult": 0.05,
+      "prosperity": 3
+    },
+    "aid_text": "Помочь рабочим общего водовода",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в общей работе",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "housing": 3,
+      "food": 10,
+      "food_output": 2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "new_orchards",
+    "title": "Молодые сады за стеной",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "new_houses",
+    "line": "За стеной сажают новые сады. Плодов ждать долго, и семьи спорят, кто будет ухаживать сейчас ради чужого будущего.",
+    "effects": {
+      "food_output": 10,
+      "food": 50,
+      "income_mult": 0.05,
+      "prosperity": 3
+    },
+    "aid_text": "Поддержать тех, кто сажает и ухаживает",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вкладываться в далёкий урожай",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "housing": 3,
+      "food": 10,
+      "food_output": 2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "harvest_exchange",
+    "title": "Обмен после жатвы",
+    "role": "broker",
+    "chance": 0.16,
+    "scene": "market_boom",
+    "line": "После жатвы дворы меняются запасами. У кого-то много зерна, у кого-то сыра, а кому-то просто нужны честные весы и спокойное место.",
+    "effects": {
+      "food": 180,
+      "food_output_mult": 0.1,
+      "prosperity": 3,
+      "weather": "leaves",
+      "market": {
+        "Еда": 0.82
+      }
+    },
+    "aid_text": "Помочь общему обменному столу",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить обмен обычным торговцам",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "new_boatwork",
+    "title": "Лодки для новой переправы",
+    "role": "artisan",
+    "chance": 0.1,
+    "scene": "shipyard_work",
+    "line": "У реки собирают лодки для новой переправы. Родные рабочих рассчитывают на заработок, но сначала нужно пережить недели до первой платы.",
+    "effects": {
+      "housing": 10,
+      "income_mult": 0.1,
+      "prosperity": 4
+    },
+    "aid_text": "Передать припасы рабочим верфи",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в запуске переправы",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "axe",
+      "scales",
+      "lantern",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "housing": 3,
+      "food": 10,
+      "food_output": 2
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "masters_arrive",
+    "title": "Мастера с дальнего тракта",
+    "role": "artisan",
+    "chance": 0.12000000000000001,
+    "scene": "new_houses",
+    "line": "В город приехали новые мастера. Старые цеха боятся конкурентов, ученики ждут нового опыта, а семьи приезжих ищут своё место.",
+    "effects": {
+      "income_mult": 0.2,
+      "education": 0.025,
+      "market": {
+        "Инструменты": 0.9
+      }
+    },
+    "aid_text": "Помочь открытому рабочему знакомству",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Оставить приезжих на суд цехов",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "road_restored",
+    "title": "Дорога после починки",
+    "role": "broker",
+    "chance": 0.14,
+    "scene": "road_repair",
+    "line": "На тракте закончили починку. Первые обозы ещё идут осторожно, но город уже оживает от возможности снова выбирать товар, а не только ждать его.",
+    "effects": {
+      "prosperity_daily": 0.2,
+      "income_mult": 0.15,
+      "market": {
+        "Еда": 1.1,
+        "Редкости": 0.95
+      },
+      "delivery_delay": -2
+    },
+    "aid_text": "Поддержать общий дорожный запас",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть возчики снова торгуют как обычно",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "axe",
+      "scales",
+      "lantern",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "free_trade_day",
+    "title": "Дни без мелких сборов",
+    "role": "broker",
+    "chance": 0.16,
+    "scene": "market_boom",
+    "line": "На несколько дней отменили мелкие торговые сборы. На площадь выходят даже дворы, которые прежде продавали только соседям.",
+    "effects": {
+      "prosperity_daily": 0.2,
+      "income_mult": 0.15,
+      "market": {
+        "Еда": 1.1,
+        "Редкости": 0.95
+      }
+    },
+    "aid_text": "Помочь общему месту мелких торговцев",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в устройстве площади",
+    "aid_rep": {
+      "shadow": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "black_banners",
+    "title": "Чёрные знамёна на дороге",
+    "role": "guard",
+    "chance": 0.04,
+    "scene": "mutiny_street",
+    "line": "На тракте появились чёрные знамёна. Это не обычный грабёж: отряд идёт дальше и забирает припасы на ходу. Люди готовят укрытия.",
+    "effects": {
+      "violence": 0.018,
+      "damage": 0.2,
+      "food": -120,
+      "income_mult": -0.3,
+      "delivery_delay": 4,
+      "weather": "ash"
+    },
+    "aid_text": "Передать припасы защите и укрытиям",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Сначала беречь собственный дом",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "army_billets",
+    "title": "Солдаты по жилым дворам",
+    "role": "guard",
+    "chance": 0.12000000000000001,
+    "scene": "levy_muster",
+    "line": "Отряд поставили на постой в жилые дворы. Служивым тоже нужно есть и спать, но семьи не понимают, кто вернёт им израсходованный запас.",
+    "effects": {
+      "food_output_mult": -0.25,
+      "income_mult": -0.05,
+      "food": -100,
+      "housing": -10,
+      "market": {
+        "Еда": 1.3
+      }
+    },
+    "aid_text": "Передать припасы общему постою",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не снабжать отряд своим товаром",
+    "aid_rep": {
+      "guard": 14,
+      "noble": 12,
+      "town": -12
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "dagger",
+      "crossbow",
+      "axe",
+      "cloth"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": -10
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "ghost_tales",
+    "title": "Пустые дома заговорили",
+    "role": "common",
+    "chance": 0.14,
+    "scene": "ghost",
+    "line": "По городу пошли рассказы о пустых домах. Люди боятся пройти мимо, хотя гораздо страшнее то, почему эти дворы вообще опустели.",
+    "effects": {
+      "prosperity": -2,
+      "income_mult": -0.02
+    },
+    "aid_text": "Помочь семьям сохранить дома и память",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в страхи и слухи",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    },
+    "requires": {
+      "deaths": 5
+    }
+  },
+  {
+    "id": "wolf_winter",
+    "title": "Волки у дальних огородов",
+    "role": "guard",
+    "chance": 0.16,
+    "scene": "early_snow",
+    "line": "У дальних огородов замечают волков. Пока спорят, опасность это или слух, люди перестают ходить за дровами и теряют рабочие дни.",
+    "effects": {
+      "income_mult": -0.05,
+      "food_output_mult": -0.1,
+      "violence": 0.0015
+    },
+    "aid_text": "Передать припасы дозору и окраинным дворам",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Пусть окраины обращаются к караулу",
+    "aid_rep": {
+      "guard": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "granary_raid",
+    "title": "Ночная кража зерна",
+    "role": "common",
+    "chance": 0.1,
+    "scene": "empty_market",
+    "line": "Из общего запаса пропало зерно. Сразу подозревают чужаков, но {b} просит проверить ключи и записи прежде, чем гнать людей со дворов.",
+    "effects": {
+      "wealth_tax": 0.08,
+      "food": -120
+    },
+    "aid_text": "Поддержать честный разбор и общий запас",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в поиске виновных",
+    "aid_rep": {
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "false_crown",
+    "title": "Человек с именем наследника",
+    "role": "wealthy",
+    "chance": 0.04,
+    "scene": "council_day",
+    "line": "Незнакомец объявляет себя наследником старого дома и требует присяги. Одни видят шанс на перемены, другие — новую войну за чужое имя.",
+    "effects": {
+      "violence": 0.004,
+      "income_mult": -0.15,
+      "damage": 0.1,
+      "weather": "smoke"
+    },
+    "aid_text": "Поддержать открытое рассмотрение притязаний",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не признавать приезжее имя",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "regent_visit",
+    "title": "Наместник в городе",
+    "role": "wealthy",
+    "chance": 0.14,
+    "scene": "procession",
+    "line": "Наместник приехал выслушать город. Дворы спешат подготовить прошения, пока приём не превратился в праздник для тех, кто и так входит без очереди.",
+    "effects": {
+      "wealth_tax": 0.05,
+      "income_mult": 0.05,
+      "market": {
+        "Серебряная утварь": 1.15
+      }
+    },
+    "aid_text": "Помочь общему приёму и прошениям",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не участвовать в подготовке визита",
+    "aid_rep": {
+      "noble": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  },
+  {
+    "id": "council_choice",
+    "title": "Кого пустят к городскому столу",
+    "role": "artisan",
+    "chance": 0.16,
+    "scene": "council_day",
+    "line": "Выбирают людей в совет. Цеха, богатые дворы и простые жители хотят голоса, но мест меньше, чем обещаний. {b} просит не решать всё за закрытой дверью.",
+    "effects": {
+      "prosperity": 1,
+      "market": {
+        "Книги": 1.1
+      }
+    },
+    "aid_text": "Поддержать открытое собрание дворов",
+    "fund_text": "Дам 35 монет на помощь семьям",
+    "neutral_text": "Не вмешиваться в выбор совета",
+    "aid_rep": {
+      "guild": 10,
+      "town": 8
+    },
+    "fund_rep": {
+      "town": 12,
+      "church": 3
+    },
+    "aid_items": [
+      "bread",
+      "stew",
+      "soup",
+      "cloth",
+      "heal",
+      "candles",
+      "cheese"
+    ],
+    "aid_count": 2,
+    "aid_cost": 35,
+    "aid_effects": {
+      "food": 22,
+      "shelter": 5
+    },
+    "fund_effects": {
+      "food": 12,
+      "shelter": 4
+    }
+  }
+]

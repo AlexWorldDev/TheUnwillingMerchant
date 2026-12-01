@@ -1,0 +1,334 @@
+{
+  "mode": "built-in image_gen",
+  "reference": null,
+  "jobs": [
+    {
+      "index": 1,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "broad-faced brown-haired miller, 45, linen shirt and grey vest",
+        "lean dark-haired carter, 38, weathered leather cap and green cloak",
+        "elderly white-bearded beekeeper, 66, ochre wool coat",
+        "round-faced baker, 42, short black curls and flour-dusted beige apron",
+        "freckled red-haired farmhand, 29, patched russet tunic",
+        "stern bald water carrier, 54, faded blue coarse shirt"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) broad-faced brown-haired miller, 45, linen shirt and grey vest; 2) lean dark-haired carter, 38, weathered leather cap and green cloak; 3) elderly white-bearded beekeeper, 66, ochre wool coat; 4) round-faced baker, 42, short black curls and flour-dusted beige apron; 5) freckled red-haired farmhand, 29, patched russet tunic; 6) stern bald water carrier, 54, faded blue coarse shirt. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 2,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "square-jawed blacksmith, 48, thick black beard and scorched leather apron",
+        "thin grey-haired woodcarver, 62, burgundy wool vest and narrow moustache",
+        "broad young cooper, 31, straw-blond cropped hair and olive leather jerkin",
+        "long-faced tanner, 46, receding brown hair and chestnut work apron",
+        "red-bearded stone mason, 55, grey hood resting on shoulders",
+        "wiry dark-curled weaver, 39, indigo linen doublet and plain cloth belt"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) square-jawed blacksmith, 48, thick black beard and scorched leather apron; 2) thin grey-haired woodcarver, 62, burgundy wool vest and narrow moustache; 3) broad young cooper, 31, straw-blond cropped hair and olive leather jerkin; 4) long-faced tanner, 46, receding brown hair and chestnut work apron; 5) red-bearded stone mason, 55, grey hood resting on shoulders; 6) wiry dark-curled weaver, 39, indigo linen doublet and plain cloth belt. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 3,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "old veteran, 64, short silver hair, cheek scar, worn dark mail and brown cloak",
+        "broad-nosed city guard, 44, black moustache, iron kettle helmet and red surcoat",
+        "lean watchman, 37, sand-coloured hair, padded navy gambeson",
+        "young gate sentry, 25, wavy dark hair, leather cap and grey shoulder armour",
+        "stocky sergeant, 52, bald crown and ginger beard, olive surcoat",
+        "stern archer, 41, brown hood and faded green quilted coat"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) old veteran, 64, short silver hair, cheek scar, worn dark mail and brown cloak; 2) broad-nosed city guard, 44, black moustache, iron kettle helmet and red surcoat; 3) lean watchman, 37, sand-coloured hair, padded navy gambeson; 4) young gate sentry, 25, wavy dark hair, leather cap and grey shoulder armour; 5) stocky sergeant, 52, bald crown and ginger beard, olive surcoat; 6) stern archer, 41, brown hood and faded green quilted coat. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 4,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "thin noble steward, 58, long silver hair and burgundy velvet coat",
+        "round-cheeked wealthy merchant, 46, black beard and deep teal embroidered doublet",
+        "clean-shaven royal clerk, 34, ash-blond hair, dark blue cap and fine brown robe",
+        "haughty elderly landowner, 69, white moustache and forest-green fur-trimmed mantle",
+        "narrow-eyed court accountant, 43, black straight hair and ochre brocade vest",
+        "red-haired young gentleman, 27, clean-shaven, maroon silk collar and cream doublet"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) thin noble steward, 58, long silver hair and burgundy velvet coat; 2) round-cheeked wealthy merchant, 46, black beard and deep teal embroidered doublet; 3) clean-shaven royal clerk, 34, ash-blond hair, dark blue cap and fine brown robe; 4) haughty elderly landowner, 69, white moustache and forest-green fur-trimmed mantle; 5) narrow-eyed court accountant, 43, black straight hair and ochre brocade vest; 6) red-haired young gentleman, 27, clean-shaven, maroon silk collar and cream doublet. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 5,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "weathered ferryman, 57, salt-and-pepper stubble, brown felt cap and tar-dark coat",
+        "lean market broker, 40, dark curled beard, olive cloak and linen scarf",
+        "bald peddler, 63, hooked nose, short white goatee and patched violet vest",
+        "broad river porter, 36, shaved head, auburn sideburns and rolled-up coarse sleeves",
+        "thin-eyed night courier, 48, dark hair, muted blue hood and worn grey tunic",
+        "ruddy travelling trader, 32, light brown beard, red wool cap and green shoulder cloak"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) weathered ferryman, 57, salt-and-pepper stubble, brown felt cap and tar-dark coat; 2) lean market broker, 40, dark curled beard, olive cloak and linen scarf; 3) bald peddler, 63, hooked nose, short white goatee and patched violet vest; 4) broad river porter, 36, shaved head, auburn sideburns and rolled-up coarse sleeves; 5) thin-eyed night courier, 48, dark hair, muted blue hood and worn grey tunic; 6) ruddy travelling trader, 32, light brown beard, red wool cap and green shoulder cloak. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 6,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "gentle monastery healer, 61, short grey beard and cream hooded robe",
+        "stern thin church scribe, 49, tonsure and plain charcoal habit",
+        "round-faced lay brother, 39, black close-cropped hair and brown wool robe",
+        "elderly parish keeper, 73, wispy white hair and faded violet stole over linen",
+        "young monastery gardener, 26, sandy short hair and moss-green work habit",
+        "middle-aged choir instructor, 53, chestnut moustache and simple dark red cassock"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) gentle monastery healer, 61, short grey beard and cream hooded robe; 2) stern thin church scribe, 49, tonsure and plain charcoal habit; 3) round-faced lay brother, 39, black close-cropped hair and brown wool robe; 4) elderly parish keeper, 73, wispy white hair and faded violet stole over linen; 5) young monastery gardener, 26, sandy short hair and moss-green work habit; 6) middle-aged choir instructor, 53, chestnut moustache and simple dark red cassock. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 7,
+      "grid": [
+        1,
+        1
+      ],
+      "gender": "m",
+      "child": false,
+      "descriptions": [
+        "male elderly town clock keeper, 67, long grey moustache, navy cap and russet wool cloak"
+      ],
+      "prompt": "Draw a production game sprite atlas of 1 ENTIRELY DIFFERENT ADULT MEN ONLY. Never swap sexes between cells. One square portrait, canvas1024x1024. Characters ordered left to right then top to bottom: 1) male elderly town clock keeper, 67, long grey moustache, navy cap and russet wool cloak. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 8,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "female middle-aged dyer, 45, brown hair in loose bun, olive apron and rust linen dress",
+        "female stern potter, 52, short salt-and-pepper hair, blue kerchief and brown work apron",
+        "female young apprentice, 24, copper braid and green wool dress",
+        "female elderly seamstress, 65, white braided hair under linen veil, burgundy bodice",
+        "female broad-faced market gardener, 38, black curly hair, ochre scarf and grey dress",
+        "warm round-faced baker, 43, black braid under cream kerchief and flour-marked apron"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) female middle-aged dyer, 45, brown hair in loose bun, olive apron and rust linen dress; 2) female stern potter, 52, short salt-and-pepper hair, blue kerchief and brown work apron; 3) female young apprentice, 24, copper braid and green wool dress; 4) female elderly seamstress, 65, white braided hair under linen veil, burgundy bodice; 5) female broad-faced market gardener, 38, black curly hair, ochre scarf and grey dress; 6) warm round-faced baker, 43, black braid under cream kerchief and flour-marked apron. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 9,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "lean washerwoman, 56, greying loose bun, faded blue dress and rough beige apron",
+        "freckled young dairy farmer, 28, strawberry-blond plait and dark green bodice",
+        "elderly midwife, 68, silver hair under white hood and muted brown gown",
+        "broad-shouldered mill worker, 48, cropped brown hair and rust-red work dress",
+        "thin-faced beekeeper, 36, dark red hair, pale linen headscarf and olive dress",
+        "confident black-haired leatherworker, 44, double braids and dark leather apron"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) lean washerwoman, 56, greying loose bun, faded blue dress and rough beige apron; 2) freckled young dairy farmer, 28, strawberry-blond plait and dark green bodice; 3) elderly midwife, 68, silver hair under white hood and muted brown gown; 4) broad-shouldered mill worker, 48, cropped brown hair and rust-red work dress; 5) thin-faced beekeeper, 36, dark red hair, pale linen headscarf and olive dress; 6) confident black-haired leatherworker, 44, double braids and dark leather apron. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 10,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "grey-haired woodcarver, 59, long braid, burgundy vest over linen blouse",
+        "young weaver, 27, wavy blond bob, deep blue bodice and brown skirt",
+        "sturdy potter, 50, curly auburn bun and ochre clay-marked apron",
+        "lean goldsmith, 39, straight black hair, plum-coloured wool jacket and fine collar",
+        "elderly embroiderer, 70, silver curls beneath dark green veil and embroidered cuffs",
+        "stern noblewoman, 62, silver braided crown and dark burgundy velvet gown"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) grey-haired woodcarver, 59, long braid, burgundy vest over linen blouse; 2) young weaver, 27, wavy blond bob, deep blue bodice and brown skirt; 3) sturdy potter, 50, curly auburn bun and ochre clay-marked apron; 4) lean goldsmith, 39, straight black hair, plum-coloured wool jacket and fine collar; 5) elderly embroiderer, 70, silver curls beneath dark green veil and embroidered cuffs; 6) stern noblewoman, 62, silver braided crown and dark burgundy velvet gown. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 11,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "young estate accountant, 30, black smooth hair under navy hood and elegant cream collar",
+        "wealthy widow, 51, chestnut waves, forest-green fur-trimmed gown",
+        "broad-faced merchant patron, 46, copper curls under a fine gold-brown veil",
+        "elderly court lady, 72, white hair, pearl-coloured coif and muted violet mantle",
+        "lean young noble courier, 25, ash-blond braid, blue brocade coat",
+        "kind elderly convent healer, 66, lined face, beige veil and brown habit"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) young estate accountant, 30, black smooth hair under navy hood and elegant cream collar; 2) wealthy widow, 51, chestnut waves, forest-green fur-trimmed gown; 3) broad-faced merchant patron, 46, copper curls under a fine gold-brown veil; 4) elderly court lady, 72, white hair, pearl-coloured coif and muted violet mantle; 5) lean young noble courier, 25, ash-blond braid, blue brocade coat; 6) kind elderly convent healer, 66, lined face, beige veil and brown habit. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 12,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "middle-aged monastery cook, 47, black hair beneath linen coif and dark green apron",
+        "lean charity-house keeper, 55, grey braid, simple navy dress and cream shawl",
+        "young illuminator, 29, dark red hair beneath plain grey veil, wine-red robe",
+        "weathered female river trader, 41, black curly ponytail, olive cloak and blue scarf",
+        "elderly market broker, 63, white short curls, russet hood and patched brown vest",
+        "female veteran guard, 58, silver short hair, scar at temple, worn grey mail and olive surcoat"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) middle-aged monastery cook, 47, black hair beneath linen coif and dark green apron; 2) lean charity-house keeper, 55, grey braid, simple navy dress and cream shawl; 3) young illuminator, 29, dark red hair beneath plain grey veil, wine-red robe; 4) weathered female river trader, 41, black curly ponytail, olive cloak and blue scarf; 5) elderly market broker, 63, white short curls, russet hood and patched brown vest; 6) female veteran guard, 58, silver short hair, scar at temple, worn grey mail and olive surcoat. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 13,
+      "grid": [
+        3,
+        1
+      ],
+      "gender": "f",
+      "child": false,
+      "descriptions": [
+        "female city sentry, 36, dark brown braid, iron kettle hat and crimson quilted coat",
+        "female gate captain, 48, black cropped hair and brown leather shoulder armour",
+        "female young scout, 26, copper braid, green hood resting on shoulders and dark gambeson"
+      ],
+      "prompt": "Draw a production game sprite atlas of 3 ENTIRELY DIFFERENT ADULT WOMEN ONLY, absolutely NO men or beards. Never swap sexes between cells. Exact 3 columns by1 row, each person in an equal square cell. Characters ordered left to right then top to bottom: 1) female city sentry, 36, dark brown braid, iron kettle hat and crimson quilted coat; 2) female gate captain, 48, black cropped hair and brown leather shoulder armour; 3) female young scout, 26, copper braid, green hood resting on shoulders and dark gambeson. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Believable distinct ages, natural wrinkles where appropriate. No cloned faces, no artificial mask recolouring."
+    },
+    {
+      "index": 14,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": true,
+      "descriptions": [
+        "boy age 12, curly brown hair, freckles, plain cream shirt and blue wool vest",
+        "boy age 7, straw-blond tousled hair, round face, patched russet tunic",
+        "boy age 14, straight black hair, narrow face and green apprentice vest",
+        "boy age 10, red curls, freckles and grey wool tunic",
+        "boy age 5, brown bowl cut and simple blue linen shirt",
+        "boy age 13, ash-blond short hair, large ears and brown work jerkin"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT YOUNG BOYS, no girls, no adults, absolutely no beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) boy age 12, curly brown hair, freckles, plain cream shirt and blue wool vest; 2) boy age 7, straw-blond tousled hair, round face, patched russet tunic; 3) boy age 14, straight black hair, narrow face and green apprentice vest; 4) boy age 10, red curls, freckles and grey wool tunic; 5) boy age 5, brown bowl cut and simple blue linen shirt; 6) boy age 13, ash-blond short hair, large ears and brown work jerkin. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    },
+    {
+      "index": 15,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": true,
+      "descriptions": [
+        "boy age 8, dark wavy hair, round cheeks and faded ochre shirt",
+        "boy age 3, soft auburn hair and oversized cream wool tunic",
+        "boy age 15, cropped brown hair, serious face and dark blue apprentice coat",
+        "boy age 11, black curls and moss-green patched tunic",
+        "boy age 6, sandy straight hair and red wool vest",
+        "boy age 9, chestnut fringe, freckles and beige linen coat"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT YOUNG BOYS, no girls, no adults, absolutely no beards. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) boy age 8, dark wavy hair, round cheeks and faded ochre shirt; 2) boy age 3, soft auburn hair and oversized cream wool tunic; 3) boy age 15, cropped brown hair, serious face and dark blue apprentice coat; 4) boy age 11, black curls and moss-green patched tunic; 5) boy age 6, sandy straight hair and red wool vest; 6) boy age 9, chestnut fringe, freckles and beige linen coat. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    },
+    {
+      "index": 16,
+      "grid": [
+        3,
+        1
+      ],
+      "gender": "m",
+      "child": true,
+      "descriptions": [
+        "boy age 4, light blond curls and muted green shirt",
+        "boy age 13, dark red hair, prominent eyebrows and grey wool hood",
+        "boy age 2, black soft curls, round face and brown linen tunic"
+      ],
+      "prompt": "Draw a production game sprite atlas of 3 ENTIRELY DIFFERENT YOUNG BOYS, no girls, no adults, absolutely no beards. Never swap sexes between cells. Exact 3 columns by1 row, each person in an equal square cell. Characters ordered left to right then top to bottom: 1) boy age 4, light blond curls and muted green shirt; 2) boy age 13, dark red hair, prominent eyebrows and grey wool hood; 3) boy age 2, black soft curls, round face and brown linen tunic. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    },
+    {
+      "index": 17,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": true,
+      "descriptions": [
+        "girl age 13, straight chestnut hair, two braids and dark green apprentice bodice",
+        "girl age 8, blond wavy hair, freckles and plain burgundy wool dress",
+        "girl age 5, black curly bob and soft blue linen dress",
+        "girl age 11, copper braid, narrow face and ochre wool vest",
+        "girl age 3, pale brown curls and simple cream smock",
+        "girl age 15, long dark braid and indigo apprentice jacket"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT YOUNG GIRLS, no boys, no adults. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) girl age 13, straight chestnut hair, two braids and dark green apprentice bodice; 2) girl age 8, blond wavy hair, freckles and plain burgundy wool dress; 3) girl age 5, black curly bob and soft blue linen dress; 4) girl age 11, copper braid, narrow face and ochre wool vest; 5) girl age 3, pale brown curls and simple cream smock; 6) girl age 15, long dark braid and indigo apprentice jacket. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    },
+    {
+      "index": 18,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": true,
+      "descriptions": [
+        "girl age 10, strawberry-blond plaits, freckles and brown linen dress",
+        "girl age 6, dark straight fringe and moss-green dress",
+        "girl age 12, ash-blond short bob, grey wool hood and burgundy bodice",
+        "girl age 9, black wavy ponytail and plain ochre smock",
+        "girl age 4, bright red curls and soft grey-blue dress",
+        "girl age 14, dark brown two braids, narrow features and muted violet apprentice vest"
+      ],
+      "prompt": "Draw a production game sprite atlas of 6 ENTIRELY DIFFERENT YOUNG GIRLS, no boys, no adults. Never swap sexes between cells. Exact 3 columns by 2 rows, canvas1536x1024, six512x512 cells. Characters ordered left to right then top to bottom: 1) girl age 10, strawberry-blond plaits, freckles and brown linen dress; 2) girl age 6, dark straight fringe and moss-green dress; 3) girl age 12, ash-blond short bob, grey wool hood and burgundy bodice; 4) girl age 9, black wavy ponytail and plain ochre smock; 5) girl age 4, bright red curls and soft grey-blue dress; 6) girl age 14, dark brown two braids, narrow features and muted violet apprentice vest. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    },
+    {
+      "index": 19,
+      "grid": [
+        3,
+        1
+      ],
+      "gender": "f",
+      "child": true,
+      "descriptions": [
+        "girl age 7, pale blond curls, round cheeks and simple olive dress",
+        "girl age 1, soft dark hair and cream wool smock, seated upright portrait without anyone holding her",
+        "girl age 11, light brown wavy bob and rust-red linen bodice"
+      ],
+      "prompt": "Draw a production game sprite atlas of 3 ENTIRELY DIFFERENT YOUNG GIRLS, no boys, no adults. Never swap sexes between cells. Exact 3 columns by1 row, each person in an equal square cell. Characters ordered left to right then top to bottom: 1) girl age 7, pale blond curls, round cheeks and simple olive dress; 2) girl age 1, soft dark hair and cream wool smock, seated upright portrait without anyone holding her; 3) girl age 11, light brown wavy bob and rust-red linen bodice. Every face must be a newly designed individual with a different bone structure, nose, eyes, hairline and expression. Style: finely detailed hand-painted historical medieval RPG cutout portraits, grounded natural faces, crisp painterly edges, visible texture of woven linen and wool and aged leather, warm soft workshop light, muted earthy colours. Not a photo, not3D, not cartoon, not chibi. Waist-up, looking at the player, both shoulders and complete head visible, torso continues to the bottom edge of its cell. Each person isolated entirely within their own cell with empty side and top margin; consistent scale. Truly transparent alpha background with NO gradient, NO scenery, NO flat coloured background, NO painted checkerboard, NO captions, no borders. Age-appropriate ordinary medieval clothing, no glamour, clearly youthful anatomy and faces, not small adult faces."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "assets/detail/town-states.png",
+  "jobs": [
+    {
+      "file": "town-climate-v3.png",
+      "scenes": [
+        "late_rain",
+        "early_snow",
+        "spring_thaw",
+        "dry_heat",
+        "locust_haze",
+        "river_freeze"
+      ],
+      "descriptions": [
+        "weeks of cold rain, wet cobbles, overflowing small gutters, dark grey daylight",
+        "early heavy snow on roofs, long icicles, pale cold morning",
+        "spring thaw with slush and puddles and fresh rain, bare branches budding",
+        "dry hot summer, yellow dusty lane, faded cloth, parched flower pots",
+        "hazy late summer with a thin swarm of locusts over the distant fields, dusty empty stalls",
+        "deep winter, frozen water barrels, glazed cobbles and frost on timber, quiet blue morning"
+      ],
+      "prompt": "Same medieval town street as style and layout reference, six equally sized panels 3x2, no margins, no words, no shop interior or window frame, no foreground characters; retain street perspective and timber houses and distant castle. Detailed painterly 2D RPG art. Left to right then top to bottom: weeks of cold rain, wet cobbles, overflowing small gutters, dark grey daylight; early heavy snow on roofs, long icicles, pale cold morning; spring thaw with slush and puddles and fresh rain, bare branches budding; dry hot summer, yellow dusty lane, faded cloth, parched flower pots; hazy late summer with a thin swarm of locusts over the distant fields, dusty empty stalls; deep winter, frozen water barrels, glazed cobbles and frost on timber, quiet blue morning. Atlas landscape1536x1024, six512x512 panels. Different environmental state per panel, same town."
+    },
+    {
+      "file": "town-trade-v3.png",
+      "scenes": [
+        "market_boom",
+        "shipyard_work",
+        "road_repair",
+        "new_houses",
+        "granary_open",
+        "empty_market"
+      ],
+      "descriptions": [
+        "busy prosperous market setting, colourful modest awnings, crates of bread and vegetables, no foreground people",
+        "river town workshop quarter, timber and boat ribs stored beside houses, ropes and fresh planks",
+        "road being repaired, lifted cobbles, orderly stone piles and wooden barriers, amber afternoon",
+        "new half-timber houses being built beside the old lane, timber scaffolds and fresh pale plaster",
+        "open granary doors and sacks of grain delivered by wooden carts, a good harvest, golden light",
+        "abandoned empty market stalls, closed shop shutters, very few goods, cold overcast daylight"
+      ],
+      "prompt": "Same medieval town street as style and layout reference, six equally sized panels 3x2, no margins, no words, no shop interior or window frame, no foreground characters; retain street perspective and timber houses and distant castle. Detailed painterly 2D RPG art. Left to right then top to bottom: busy prosperous market setting, colourful modest awnings, crates of bread and vegetables, no foreground people; river town workshop quarter, timber and boat ribs stored beside houses, ropes and fresh planks; road being repaired, lifted cobbles, orderly stone piles and wooden barriers, amber afternoon; new half-timber houses being built beside the old lane, timber scaffolds and fresh pale plaster; open granary doors and sacks of grain delivered by wooden carts, a good harvest, golden light; abandoned empty market stalls, closed shop shutters, very few goods, cold overcast daylight. Atlas landscape1536x1024, six512x512 panels. Different environmental state per panel, same town."
+    },
+    {
+      "file": "town-politics-v3.png",
+      "scenes": [
+        "procession",
+        "council_day",
+        "levy_muster",
+        "mutiny_street",
+        "night_watch",
+        "guild_strike"
+      ],
+      "descriptions": [
+        "religious festival street, modest white cloth and candle stands, flowers, warm morning light",
+        "town council gathering preparations, neutral civic cloth banners and benches on the small distant square",
+        "army levy muster preparations, weapons racks and travel sacks by the gate, sober muted red cloth",
+        "street after a garrison mutiny, overturned barriers and torn military banners, no bodies or foreground people",
+        "night watch lanterns along a quiet cobbled street, deep blue night and warm orange light",
+        "guild strike, closed workshop doors with simple coloured ribbons and tools laid down, peaceful grey daylight"
+      ],
+      "prompt": "Same medieval town street as style and layout reference, six equally sized panels 3x2, no margins, no words, no shop interior or window frame, no foreground characters; retain street perspective and timber houses and distant castle. Detailed painterly 2D RPG art. Left to right then top to bottom: religious festival street, modest white cloth and candle stands, flowers, warm morning light; town council gathering preparations, neutral civic cloth banners and benches on the small distant square; army levy muster preparations, weapons racks and travel sacks by the gate, sober muted red cloth; street after a garrison mutiny, overturned barriers and torn military banners, no bodies or foreground people; night watch lanterns along a quiet cobbled street, deep blue night and warm orange light; guild strike, closed workshop doors with simple coloured ribbons and tools laid down, peaceful grey daylight. Atlas landscape1536x1024, six512x512 panels. Different environmental state per panel, same town."
+    },
+    {
+      "file": "town-disasters-v3.png",
+      "scenes": [
+        "storm_damage",
+        "river_flood",
+        "landslide",
+        "rebuilding",
+        "fever_quarter",
+        "refugee_camp"
+      ],
+      "descriptions": [
+        "aftermath of a violent storm, broken roof tiles and fallen branches, clearing cloudy sky",
+        "shallow floodwater covers the lower lane, floating small barrels, temporary plank walkways, overcast",
+        "landslide debris at the far end of the lane, stone and earth piles and damaged low wall",
+        "town rebuilding after fire, repaired wooden frames and new roofs among old charred beams, hopeful soft sunlight",
+        "quarantine quarter with plain white cloth marks on shut doors, a small improvised shelter, quiet fog",
+        "refugee families' temporary camp at the distant town gate, modest cloth tents and cooking pots, no close-up people"
+      ],
+      "prompt": "Same medieval town street as style and layout reference, six equally sized panels 3x2, no margins, no words, no shop interior or window frame, no foreground characters; retain street perspective and timber houses and distant castle. Detailed painterly 2D RPG art. Left to right then top to bottom: aftermath of a violent storm, broken roof tiles and fallen branches, clearing cloudy sky; shallow floodwater covers the lower lane, floating small barrels, temporary plank walkways, overcast; landslide debris at the far end of the lane, stone and earth piles and damaged low wall; town rebuilding after fire, repaired wooden frames and new roofs among old charred beams, hopeful soft sunlight; quarantine quarter with plain white cloth marks on shut doors, a small improvised shelter, quiet fog; refugee families' temporary camp at the distant town gate, modest cloth tents and cooking pots, no close-up people. Atlas landscape1536x1024, six512x512 panels. Different environmental state per panel, same town."
+    }
+  ]
+}

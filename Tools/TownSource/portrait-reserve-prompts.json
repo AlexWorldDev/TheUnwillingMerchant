@@ -1,0 +1,195 @@
+{
+  "mode": "built-in image_gen",
+  "jobs": [
+    {
+      "index": 20,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young northern shepherd, 24, sandy curls, long nose, weathered green hood and rope clasp",
+        "heavyset grain porter, 42, black stubble, broken nose and grey linen vest",
+        "thin cheerful beekeeper, 57, red moustache, wide straw hat and ochre cloak",
+        "broad-faced orchard keeper, 63, silver beard, sun-browned skin and faded plum coat",
+        "lean apprentice miller, 30, straight dark fringe, freckles and brown apron",
+        "stern salt merchant, 49, short chestnut hair, angular cheekbones and blue scarf"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT MEN ONLY. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young northern shepherd, 24, sandy curls, long nose, weathered green hood and rope clasp; 2) heavyset grain porter, 42, black stubble, broken nose and grey linen vest; 3) thin cheerful beekeeper, 57, red moustache, wide straw hat and ochre cloak; 4) broad-faced orchard keeper, 63, silver beard, sun-browned skin and faded plum coat; 5) lean apprentice miller, 30, straight dark fringe, freckles and brown apron; 6) stern salt merchant, 49, short chestnut hair, angular cheekbones and blue scarf. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 21,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young dark-haired wheelwright, 28, square chin, neat moustache and coarse leather apron",
+        "elderly bookbinder, 71, bald crown, long white sideburns, violet work robe",
+        "middle-aged glassworker, 44, auburn short curls, tired green eyes and grey-green vest",
+        "broad smith, 53, dark brown forked beard, heavy brow and reddish leather jerkin",
+        "thin rope maker, 36, blond tied hair, crooked smile and blue wool shirt",
+        "grizzled potter, 61, thick silver eyebrows, round nose and ochre-stained apron"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT MEN ONLY. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young dark-haired wheelwright, 28, square chin, neat moustache and coarse leather apron; 2) elderly bookbinder, 71, bald crown, long white sideburns, violet work robe; 3) middle-aged glassworker, 44, auburn short curls, tired green eyes and grey-green vest; 4) broad smith, 53, dark brown forked beard, heavy brow and reddish leather jerkin; 5) thin rope maker, 36, blond tied hair, crooked smile and blue wool shirt; 6) grizzled potter, 61, thick silver eyebrows, round nose and ochre-stained apron. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 22,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young watchman, 22, chestnut curls, narrow eyes and rust-red padded coat",
+        "elderly retired pikeman, 68, white beard, heavy jaw, plain brown cloak",
+        "lean scout, 35, black shoulder-length hair, hooked nose and green linen hood",
+        "stocky mounted courier, 47, shaved head, old chin scar and dark blue leather coat",
+        "broad gate keeper, 56, ginger moustache, iron cap and worn olive surcoat",
+        "middle-aged bowyer guard, 40, ash-blond beard, pronounced cheekbones and grey gambeson"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT MEN ONLY. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young watchman, 22, chestnut curls, narrow eyes and rust-red padded coat; 2) elderly retired pikeman, 68, white beard, heavy jaw, plain brown cloak; 3) lean scout, 35, black shoulder-length hair, hooked nose and green linen hood; 4) stocky mounted courier, 47, shaved head, old chin scar and dark blue leather coat; 5) broad gate keeper, 56, ginger moustache, iron cap and worn olive surcoat; 6) middle-aged bowyer guard, 40, ash-blond beard, pronounced cheekbones and grey gambeson. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 23,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young estate advocate, 26, black straight hair, fine nose, dark teal cap and cream embroidered collar",
+        "elderly manor steward, 73, sparse white hair, kind lined face and maroon velvet coat",
+        "middle-aged monastery scholar, 50, brown tonsure, long face and charcoal robe",
+        "round-faced court messenger, 38, sandy beard, blue wool cap and burgundy coat",
+        "stern wealthy cloth trader, 60, silver moustache, heavy eyelids and muted gold brocade",
+        "thin lay healer, 45, copper beard, attentive expression and plain brown habit"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT MEN ONLY. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young estate advocate, 26, black straight hair, fine nose, dark teal cap and cream embroidered collar; 2) elderly manor steward, 73, sparse white hair, kind lined face and maroon velvet coat; 3) middle-aged monastery scholar, 50, brown tonsure, long face and charcoal robe; 4) round-faced court messenger, 38, sandy beard, blue wool cap and burgundy coat; 5) stern wealthy cloth trader, 60, silver moustache, heavy eyelids and muted gold brocade; 6) thin lay healer, 45, copper beard, attentive expression and plain brown habit. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 24,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "m",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "lean foreign spice trader, 33, olive complexion, black wavy beard and green shoulder shawl",
+        "broad-faced old ferryman, 66, grey stubble, wool cap and oil-dark blue coat",
+        "young red-haired peddler, 25, freckles, large ears and patchwork brown vest",
+        "middle-aged river pilot, 48, black moustache, deeply sun-lined face and grey scarf",
+        "thin older broker, 58, white pointed beard, narrow brow and muted burgundy hood",
+        "stocky market carrier, 41, close-cropped dark hair, broad smile and ochre linen tunic"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT MEN ONLY. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) lean foreign spice trader, 33, olive complexion, black wavy beard and green shoulder shawl; 2) broad-faced old ferryman, 66, grey stubble, wool cap and oil-dark blue coat; 3) young red-haired peddler, 25, freckles, large ears and patchwork brown vest; 4) middle-aged river pilot, 48, black moustache, deeply sun-lined face and grey scarf; 5) thin older broker, 58, white pointed beard, narrow brow and muted burgundy hood; 6) stocky market carrier, 41, close-cropped dark hair, broad smile and ochre linen tunic. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 25,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young shepherdess, 25, sandy curls, long nose, green wool cloak and leather clasp",
+        "middle-aged market porter, 43, dark cropped curls, broad jaw and grey linen bodice",
+        "elderly beekeeper, 67, white braid, broad straw hat and russet shawl",
+        "round-faced dairy farmer, 38, red plaits, freckles and blue work apron",
+        "thin orchard keeper, 56, greying black bun, hooded ochre dress",
+        "young mill worker, 29, chestnut fringe, serious eyes and brown linen vest"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT WOMEN ONLY, no men, no beards. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young shepherdess, 25, sandy curls, long nose, green wool cloak and leather clasp; 2) middle-aged market porter, 43, dark cropped curls, broad jaw and grey linen bodice; 3) elderly beekeeper, 67, white braid, broad straw hat and russet shawl; 4) round-faced dairy farmer, 38, red plaits, freckles and blue work apron; 5) thin orchard keeper, 56, greying black bun, hooded ochre dress; 6) young mill worker, 29, chestnut fringe, serious eyes and brown linen vest. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 26,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young bookbinder, 27, long black braid, angular features and dark plum apron",
+        "elderly lace maker, 72, wispy silver hair, fine wrinkles and cream coif",
+        "middle-aged woodcarver, 46, red short curls, square jaw and moss-green work vest",
+        "broad-shouldered leatherworker, 54, dark double braids, brown leather apron",
+        "thin glassworker, 34, ash-blond wavy bob, deep blue wool bodice",
+        "older potter, 62, grey bun, wide cheeks, ochre clay-marked apron"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT WOMEN ONLY, no men, no beards. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young bookbinder, 27, long black braid, angular features and dark plum apron; 2) elderly lace maker, 72, wispy silver hair, fine wrinkles and cream coif; 3) middle-aged woodcarver, 46, red short curls, square jaw and moss-green work vest; 4) broad-shouldered leatherworker, 54, dark double braids, brown leather apron; 5) thin glassworker, 34, ash-blond wavy bob, deep blue wool bodice; 6) older potter, 62, grey bun, wide cheeks, ochre clay-marked apron. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 27,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young gate sentry, 23, brown braid, broad brow and reddish padded coat",
+        "elderly former scout, 69, short silver hair, weathered face and green wool cloak",
+        "lean mounted courier, 36, black ponytail, cheek scar and grey leather coat",
+        "middle-aged watch captain, 48, cropped copper curls, iron kettle hat and navy surcoat",
+        "sturdy bow guard, 57, ash-blond braid, heavy eyebrows and olive gambeson",
+        "young patrol messenger, 30, dark red short hair, freckles and brown hood"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT WOMEN ONLY, no men, no beards. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young gate sentry, 23, brown braid, broad brow and reddish padded coat; 2) elderly former scout, 69, short silver hair, weathered face and green wool cloak; 3) lean mounted courier, 36, black ponytail, cheek scar and grey leather coat; 4) middle-aged watch captain, 48, cropped copper curls, iron kettle hat and navy surcoat; 5) sturdy bow guard, 57, ash-blond braid, heavy eyebrows and olive gambeson; 6) young patrol messenger, 30, dark red short hair, freckles and brown hood. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 28,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young estate notary, 28, dark straight hair, pale blue coif and embroidered green coat",
+        "elderly manor keeper, 74, white braided hair, lined dignified face and burgundy velvet gown",
+        "middle-aged wealthy apothecary, 49, black wavy bun, attentive eyes and muted gold robe",
+        "round-faced court seamstress, 41, chestnut curls, fine lace collar and blue brocade bodice",
+        "lean older patron, 63, silver waves under violet veil and grey fur-trimmed mantle",
+        "young convent scholar, 32, copper braid under plain brown veil and cream robe"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT WOMEN ONLY, no men, no beards. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young estate notary, 28, dark straight hair, pale blue coif and embroidered green coat; 2) elderly manor keeper, 74, white braided hair, lined dignified face and burgundy velvet gown; 3) middle-aged wealthy apothecary, 49, black wavy bun, attentive eyes and muted gold robe; 4) round-faced court seamstress, 41, chestnut curls, fine lace collar and blue brocade bodice; 5) lean older patron, 63, silver waves under violet veil and grey fur-trimmed mantle; 6) young convent scholar, 32, copper braid under plain brown veil and cream robe. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    },
+    {
+      "index": 29,
+      "grid": [
+        3,
+        2
+      ],
+      "gender": "f",
+      "child": false,
+      "reserve": true,
+      "descriptions": [
+        "young spice seller, 26, olive skin, black curls, narrow nose and teal shawl",
+        "elderly river trader, 70, grey stubble-free lined face, rough blue hood and brown vest",
+        "middle-aged peddler, 44, red loose braid, freckles and patchwork ochre cloak",
+        "thin night messenger, 37, dark cropped hair, serious grey eyes and muted green tunic",
+        "older market broker, 59, silver curly bob, sharp cheekbones and burgundy wool coat",
+        "broad boat keeper, 51, chestnut ponytail, weathered smile and grey linen scarf"
+      ],
+      "prompt": "Production sprite atlas of SIX ENTIRELY NEW ADULT WOMEN ONLY, no men, no beards. Exact3 columns by2 rows, six equal512x512 cells on1536x1024 canvas. Distinct newly designed people, no repeated facial structures. Order left to right then top to bottom: 1) young spice seller, 26, olive skin, black curls, narrow nose and teal shawl; 2) elderly river trader, 70, grey stubble-free lined face, rough blue hood and brown vest; 3) middle-aged peddler, 44, red loose braid, freckles and patchwork ochre cloak; 4) thin night messenger, 37, dark cropped hair, serious grey eyes and muted green tunic; 5) older market broker, 59, silver curly bob, sharp cheekbones and burgundy wool coat; 6) broad boat keeper, 51, chestnut ponytail, weathered smile and grey linen scarf. Detailed hand-painted historical medieval RPG portrait style, warm soft light, earthy tones, natural textured faces and material, crisp painterly detail. Waist-up figures facing the player, complete heads and shoulders, torso ends at bottom of each square cell. Genuine transparent alpha background, empty margin between each person, no scenery, no gradient, no frames, no text, no3D, no cartoon. Every face original; do not recolour or clone a generic figure."
+    }
+  ]
+}
