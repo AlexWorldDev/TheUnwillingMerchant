@@ -1514,55 +1514,16 @@ func open_lord():
  notice(sheet,1120,750)
 
 func open_improvements():
- var sheet = modal("Обустройство деревянной лавки",1300,910)
- text_at(sheet,"Привлекательность: %d" % game.appeal(),Rect2(41,88,1210,43),22,MUTED)
- var content = scroll_area(sheet,Rect2(39,151,1220,660),804)
- for i in range(Production.UPGRADES.size()):
-  var entry: Dictionary = Production.UPGRADES[i]
-  var level: int = int(game.furnishings[entry.id])
-  var card = paper(content,Rect2((i%2)*600,(i/2)*198,584,184))
-  text_at(card,entry.name,Rect2(18,15,538,34),24,INK,true)
-  text_at(card,entry.description,Rect2(18,56,538,66),19)
-  text_at(card,"Уровень %d / %d" % [level,entry.max],Rect2(18,134,206,33),18,MUTED)
-  button(card,"Установлено" if level>=int(entry.max) else "Улучшить · %d" % (int(entry.cost)*(level+1)),Rect2(247,130,315,38),func(): act_and_reopen(func(): return game.upgrade_furniture(entry.id),func(): open_improvements()),true,level>=int(entry.max) or not game.can_work())
- notice(sheet,1300,836)
+ close_modal()
+ overlay=box(self,Rect2(Vector2.ZERO,layout_size))
+ overlay.z_index=110;overlay.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ var work=preload("res://scripts/renovation_view.gd").new()
+ work.host=self;overlay.add_child(work)
 
 func open_workshop(station: String):
- var alchemy: bool = station=="alchemy"
- var sheet = modal("Ступка и склянки • алхимия" if alchemy else "Котелок на углях • готовка",1300,910)
- text_at(sheet,"Сырьё в кладовой. Партию нужно дождаться, затем забрать на полки. Улучшения открывают новые рецепты.",Rect2(41,87,1210,50),20,MUTED)
- var recipes: Array = []
- for entry in Production.RECIPES:
-  if entry.station==station:
-   recipes.append(entry)
- var content = scroll_area(sheet,Rect2(39,149,802,671),maxf(800,ceili(recipes.size()/2.0)*254))
- for i in range(recipes.size()):
-  var entry: Dictionary = recipes[i]
-  var card = paper(content,Rect2((i%2)*390,(i/2)*254,378,240))
-  text_at(card,entry.name,Rect2(16,12,344,47),21,INK,true)
-  text_at(card,Production.input_text(entry.inputs),Rect2(16,61,344,90),20)
-  text_at(card,"%d шт. • %d дн. • ступень %d" % [entry.qty,entry.days,entry.level],Rect2(16,157,344,32),20,MUTED)
-  var enough: bool = true
-  for key in entry.inputs:
-   if int(game.materials.get(key,0))<int(entry.inputs[key]):
-    enough = false
-  var locked: bool = int(game.furnishings[station])<int(entry.level)
-  button(card,"Нужно улучшение" if locked else ("Нет сырья" if not enough else "Начать партию"),Rect2(16,196,344,36),func(): act_and_reopen(func(): return game.start_recipe(entry.id),func(): open_workshop(station)),false,locked or not enough or not game.can_work())
- text_at(sheet,"РАБОТА У %s" % ("СТУПКИ" if alchemy else "ОЧАГА"),Rect2(869,153,375,37),23,INK,true)
- text_at(sheet,"Мест для партий: %d" % (2+int(game.furnishings[station])),Rect2(869,199,375,30),19,MUTED)
- var n: int = 0
- for job in game.jobs:
-  if job.station!=station:
-   continue
-  var recipe: Dictionary = Production.lookup(Production.RECIPES,job.recipe)
-  var y: float = 246+n*128
-  text_at(sheet,"%s ×%d" % [recipe.name,recipe.qty],Rect2(869,y,375,49),20,INK,true)
-  var ready: bool = int(job.ready_day)<=game.day
-  button(sheet,"Забрать на полки" if ready else "Готово утром дня %d" % job.ready_day,Rect2(869,y+55,375,40),func(): act_and_reopen(func(): return game.collect_job(job.uid),func(): open_workshop(station)),ready,not ready or not game.can_work())
-  n += 1
- if n==0:
-  text_at(sheet,"Пока ничего не готовится.\nНачните с простого рецепта слева.\n\nНе хватает сырья? Загляните в ящик поставок или вырастите своё в горшках.",Rect2(869,254,375,264),22,MUTED)
- notice(sheet,1300,839)
+ var sheet=modal("Стол травника" if station=="alchemy" else "У кухонного очага",1540,930)
+ var work=preload("res://scripts/craft_window.gd").new()
+ work.host=self;work.station=station;sheet.add_child(work)
 
 func open_garden():
  var sheet = modal("Горшки на подоконнике",1300,910)
@@ -1693,6 +1654,21 @@ func run_ui_check():
  payment_interactions=false
  await get_tree().process_frame
  await get_tree().process_frame
+ if "--craft-render-only" in OS.get_cmdline_user_args():
+  await check_manual_craft_render()
+  print("MANUAL_CRAFT_RENDER_CHECK_OK")
+  get_tree().quit()
+  return
+ if "--craft-only" in OS.get_cmdline_user_args():
+  await check_manual_craft_ui()
+  print("MANUAL_CRAFT_UI_CHECK_OK")
+  get_tree().quit()
+  return
+ if "--renovation-only" in OS.get_cmdline_user_args():
+  await check_renovation_ui()
+  print("RENOVATION_UI_CHECK_OK")
+  get_tree().quit()
+  return
  if "--supplies-only" in OS.get_cmdline_user_args():
   await check_supply_map_ui()
   print("SUPPLY_MAP_UI_CHECK_OK")
@@ -1786,6 +1762,8 @@ func run_ui_check():
  await check_haggle_ui()
  await check_cash_ui()
  await check_supply_map_ui()
+ await check_manual_craft_ui()
+ await check_renovation_ui()
  await check_speech_and_calendar()
  close_modal()
  close_book()
@@ -1931,7 +1909,8 @@ func check_item_size_debug():
  var before_served=game.served
  var before_rng=game.rng.state
  var before_stock=game.stock.map(func(item): return str(item.uid))
- var clipboard=DisplayServer.clipboard_get()
+ var clipboard_check="--no-clipboard-check" not in OS.get_cmdline_user_args()
+ var clipboard=DisplayServer.clipboard_get() if clipboard_check else ""
  if is_instance_valid(debug_panel):
   toggle_graphics_debug()
  toggle_graphics_debug()
@@ -1965,8 +1944,9 @@ func check_item_size_debug():
  await snapshot("item-size-editor-screen")
  panel.choose("axe")
  verify_item_debug(debug_goods.size()==2 and counter_place.bodies.has(uid),"More than one sample must be allowed for side-by-side size comparison")
- panel.copy_sizes()
- var copied=JSON.parse_string(DisplayServer.clipboard_get())
+ if clipboard_check: panel.copy_sizes()
+ else: print("CLIPBOARD_CHECK_SKIPPED: this noninteractive Windows session has no clipboard; checking the same complete export report directly")
+ var copied=JSON.parse_string(DisplayServer.clipboard_get() if clipboard_check else ItemSizes.report())
  verify_item_debug(copied is Dictionary and copied.items.size()==28,"The copy action must produce a complete size table")
  var axe_entry=copied.items.filter(func(value): return value.id=="axe")[0]
  verify_item_debug(is_equal_approx(float(axe_entry.longest_side),96.5),"Copied values must exactly identify each selected size")
@@ -1994,7 +1974,7 @@ func check_item_size_debug():
  ItemSizes.overrides=before_sizes
  preload("res://scripts/physical_items.gd").cache.clear()
  synchronize_debug_goods()
- DisplayServer.clipboard_set(clipboard)
+ if clipboard_check: DisplayServer.clipboard_set(clipboard)
  print("ITEM_SIZE_DEBUG_OK: F8 catalogue, all28 physical spawns, numeric/slider scale, collisions,32 variants, comparison, persistent values/report, isolated saves and cleanup")
 
 func check_guide_variants():
@@ -2510,6 +2490,222 @@ func check_authenticity_ui():
  refresh()
  set_trade_log_visible(before_log)
  print("AUTHENTICITY_UI_OK: incoming accusation, owned-copy checkbox and red tooltip, immediate automatic pricing, detected fraud, honest default, stable claims and genuine-item inspection")
+
+func craft_screen_point(bench:Control,point:Vector2) -> Vector2:
+ return bench.get_global_transform_with_canvas()*(point/bench.WORLD*bench.size)
+
+func craft_body_grip(b,ratio:Vector2=Vector2(.5,.5)) -> Vector2:
+ var image:Image=b.data.image
+ var chosen=Vector2(image.get_size())*ratio
+ if image.get_pixelv(Vector2i(chosen)).a<.35:
+  var nearest=INF
+  for y in range(0,image.get_height(),3):
+   for x in range(0,image.get_width(),3):
+    if image.get_pixel(x,y).a>.5 and Vector2(x,y).distance_squared_to(chosen)<nearest:
+     nearest=Vector2(x,y).distance_squared_to(chosen);chosen=Vector2(x,y)
+ return b.to_global((chosen-Vector2(image.get_size())*.5)*float(b.data.factor))
+
+func craft_drag(bench:Control,from:Vector2,to:Vector2,frames:int=24):
+ await pointer_event(craft_screen_point(bench,from),true)
+ print("CRAFT_DRAG: ",bench.station," picked ",bench.held.key if is_instance_valid(bench.held) else "NONE"," from ",from," to ",to)
+ for i in range(1,frames+1):
+  var motion=InputEventMouseMotion.new();motion.position=craft_screen_point(bench,from.lerp(to,float(i)/frames))
+  motion.button_mask=MOUSE_BUTTON_MASK_LEFT
+  get_viewport().push_input(motion,true)
+  await get_tree().physics_frame
+ await get_tree().create_timer(.3).timeout
+ await pointer_event(craft_screen_point(bench,to),false)
+ await get_tree().physics_frame
+
+func pointer_event(point:Vector2,pressed:bool):
+ var motion=InputEventMouseMotion.new();motion.position=point;get_viewport().push_input(motion,true)
+ await get_tree().process_frame
+ var event=InputEventMouseButton.new();event.position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+ event.button_mask=MOUSE_BUTTON_MASK_LEFT if pressed else 0
+ get_viewport().push_input(event,true)
+ await get_tree().process_frame
+
+func check_manual_craft_render():
+ close_modal();close_book()
+ for station in ["kitchen","alchemy"]:
+  open_workshop(station)
+  await get_tree().create_timer(.8).timeout
+  var bench=overlay.find_child("CraftTable",true,false)
+  verify_item_debug(bench.display.size.is_equal_approx(bench.size),"The viewport display must retain the logical worktable size even when its native texture is larger")
+  var physical=bench.size*bench.get_global_transform_with_canvas().get_scale().abs()
+  verify_item_debug(Vector2(bench.world.size).distance_to(physical)<1.5,"Workbench framebuffer must match its physical on-screen resolution")
+  var rendered=bench.world.get_texture().get_image()
+  var original=bench.background.get_image()
+  if original.is_compressed(): original.decompress()
+  for point in [Vector2(1060,45),Vector2(55,350)]:
+   var pixel=Vector2i(point/bench.WORLD*Vector2(rendered.get_size()))
+   var reference=Vector2i(point/bench.WORLD*Vector2(original.get_size()))
+   var actual=rendered.get_pixelv(pixel)
+   var expected=original.get_pixelv(reference)
+   verify_item_debug(Vector3(actual.r,actual.g,actual.b).distance_to(Vector3(expected.r,expected.g,expected.b))<.15,"Distant workbench landmarks must render at their intended full-frame positions")
+  await snapshot("manual-"+station+"-native-render-screen")
+  close_modal()
+ print("MANUAL_CRAFT_RENDER_OK: native workbench textures, exact display bounds and distant background landmarks")
+
+func check_manual_craft_ui():
+ var before=game
+ var old_closed=closed
+ close_modal();close_book()
+ game=Economy.new(718);game.start();game.coins=5000;game.stock=[]
+ game.town.events=[];game.town.stories=[];closed=false
+ refresh()
+ for recipe_id in ["bread","heal","pickles","mead","candles","salve"]:
+  var definition=Production.lookup(Production.RECIPES,recipe_id)
+  var station:String=definition.station
+  game.furnishings[station]=2
+  verify_item_debug(game.Craft.select_recipe(game,station,recipe_id).ok,"Each requested craft fixture must select its recipe")
+  open_workshop(station)
+  await get_tree().process_frame
+  var window=overlay.find_child("CraftWindow",true,false)
+  var bench=window.bench
+  await get_tree().create_timer(.6).timeout
+  verify_item_debug(bench.display.size.is_equal_approx(bench.size),"Physical input and rendered worktable must occupy exactly the same rectangle at native resolution")
+  verify_item_debug(bench.bodies.has("vessel") and bench.bodies.has("stir") and bench.world.world_2d!=null,"The craft table needs real vessel/tool rigid bodies in its own physics world")
+  await snapshot("manual-"+station+"-empty-screen")
+  var d=game.Craft.recipe(game,station)
+  var count=0
+  for id in d.inputs:
+   if id=="bottle":continue
+   for n in range(int(d.inputs[id])):
+    var vessel=bench.vessel()
+    var target=vessel.position+Vector2(-32+(count%3)*30,-vessel.data.size.y*.5-43)
+    await craft_drag(bench,bench.sources[id].get_center(),target)
+    var portion=game.Craft.state(game,station).pieces.back()
+    for settling in range(120):
+     var physical=bench.bodies[str(portion.uid)]
+     if portion.inside and physical.linear_velocity.length()<40: break
+     await get_tree().physics_frame
+    count+=1
+  for settling in range(90):
+   if game.Craft.correct_contents(game,station): break
+   await get_tree().physics_frame
+  print("CRAFT_CONTENTS_DIAGNOSTIC: ",station," ",JSON.stringify(game.Craft.contents(game,station))," expected ",JSON.stringify(d.inputs))
+  await snapshot("manual-"+station+"-filled-screen")
+  if not game.Craft.correct_contents(game,station):
+   for piece in game.Craft.state(game,station).pieces:
+    var physical=bench.bodies[str(piece.uid)]
+    print("CRAFT_PORTION_DIAGNOSTIC: ",piece.id," ",physical.position," inside ",piece.inside," vessel ",bench.vessel().position," angle ",bench.vessel().rotation)
+  verify_item_debug(game.Craft.correct_contents(game,station),"Real dragged portions must fall inside the hollow vessel and match the recipe")
+  # Mix by moving the actual tool, never by calling the recipe model directly.
+  var stir=bench.bodies.stir
+  var from=craft_body_grip(stir,Vector2(.5,.15))
+  await pointer_event(craft_screen_point(bench,from),true)
+  verify_item_debug(bench.held==stir,"The wooden spoon or stone pestle must be physically picked up by the cursor")
+  for n in range(720):
+   if game.Craft.state(game,station).phase!="prepare":break
+   var vessel=bench.vessel()
+   var tip=vessel.position+Vector2(cos(n*.105)*48,-vessel.data.size.y*.20+sin(n*.105)*22) if station=="kitchen" else vessel.position+Vector2(sin(n*.08)*24,-vessel.data.size.y*.25+sin(n*.15)*26)
+   var offset=Vector2(0,stir.data.size.y*.40)-bench.motion.grab
+   var pointer=tip-offset.rotated(bench.motion.angle)
+   var event=InputEventMouseMotion.new();event.position=craft_screen_point(bench,pointer);event.button_mask=MOUSE_BUTTON_MASK_LEFT
+   get_viewport().push_input(event,true)
+   await get_tree().physics_frame
+  await pointer_event(craft_screen_point(bench,bench.pointer),false)
+  print("CRAFT_MIX_DIAGNOSTIC: ",station," ",game.Craft.state(game,station).phase," ",game.Craft.state(game,station).mix)
+  verify_item_debug(game.Craft.state(game,station).phase in ["mixed","heating","ready"] and game.Craft.state(game,station).mix==1.0,"Circling the spoon or grinding with the pestle must actually prepare the mixture")
+  await snapshot("manual-"+station+"-mixed-screen")
+  await get_tree().create_timer(1.2).timeout
+  await craft_drag(bench,craft_body_grip(stir,Vector2(.5,.15)),Vector2(705,565),36)
+  await get_tree().create_timer(.4).timeout
+  var vessel=bench.vessel()
+  var grip=craft_body_grip(vessel,Vector2(.5,.22))
+  var offset=grip-vessel.position
+  var cold=game.Craft.cold_process(game,station)
+  var target=bench.PLATE.get_center()-Vector2(0,55) if cold else Vector2(bench.fire_area().get_center().x,bench.fire_area().position.y-vessel.data.size.y*.48-6)
+  await craft_drag(bench,grip,target+offset,65)
+  await get_tree().create_timer(1.0).timeout
+  print("CRAFT_HEAT_PLACEMENT: ",station," onfire ",bench.on_fire()," pos ",vessel.position," rotation ",vessel.rotation)
+  await snapshot("manual-"+station+"-heating-screen")
+  for frame in range(1100):
+   if game.Craft.state(game,station).phase=="ready" or not game.Craft.state(game,station).outputs.is_empty():break
+   await get_tree().physics_frame
+  verify_item_debug(game.Craft.state(game,station).phase=="ready" or not game.Craft.state(game,station).outputs.is_empty(),"The physically placed vessel must actually heat on the stove or rest at the serving plate and become ready")
+  if station=="kitchen" and game.Craft.state(game,station).outputs.is_empty():
+   if d.inputs.has("bottle"): await craft_drag(bench,bench.sources.bottle.get_center(),bench.PLATE.get_center(),65)
+   grip=craft_body_grip(vessel,Vector2(.5,.22));offset=grip-vessel.position
+   await craft_drag(bench,grip,bench.PLATE.get_center()+offset,65)
+  elif station=="alchemy":
+   if d.inputs.has("bottle"):
+    await craft_drag(bench,bench.sources.bottle.get_center(),bench.OUTLET.get_center(),65)
+   else:
+    await get_tree().create_timer(.6).timeout
+    await craft_drag(bench,craft_body_grip(bench.bodies.finisher,Vector2(.5,.15)),bench.OUTLET.get_center(),65)
+  await get_tree().create_timer(.4).timeout
+  var work=game.Craft.state(game,station)
+  if station=="alchemy": await get_tree().create_timer(1.2).timeout
+  verify_item_debug(work.outputs.size()==int(d.qty) and work.phase=="prepare","Serving the bowl or filling the actual flask must make only the intended finished batch")
+  await get_tree().create_timer(1.2).timeout
+  await snapshot("manual-"+station+"-finished-screen")
+  for output in work.outputs.duplicate():
+   var object=bench.bodies[str(output.item.uid)]
+   await craft_drag(bench,craft_body_grip(object),bench.RETURN.get_center(),36)
+  verify_item_debug(work.outputs.is_empty() and game.stock.filter(func(item): return item.id==d.output).size()==int(d.qty),"Actual product drags into the crate must transfer each unique cooked item to the shop")
+  await snapshot("manual-recipe-"+recipe_id+"-complete-screen")
+  print("CRAFT_RECIPE_OK: ",recipe_id)
+  close_modal()
+ game=before;closed=old_closed;refresh()
+ print("MANUAL_CRAFT_UI_OK: actual portion drags, hollow vessels, spoon/pestle gestures, stove placement and heat, serving/bottling and physical finished-goods storage")
+
+func check_renovation_ui():
+ var before=game
+ var old_closed=closed
+ close_modal();close_book()
+ game=Economy.new(719);game.start();game.coins=5000;game.stock=[]
+ game.town.events=[];game.town.stories=[];closed=false
+ refresh()
+ var renovation=preload("res://scripts/shop_renovation.gd")
+ for id in ["lights","shelves"]:
+  open_improvements()
+  await get_tree().process_frame
+  var view=overlay.find_child("RenovationView",true,false)
+  var row=view.catalog.find_child("FurniturePick_"+id,true,false)
+  var coins=game.coins
+  await pointer_event(row.get_global_transform_with_canvas()*(row.size*.5),true)
+  verify_item_debug(view.dragging and not view.catalog.visible and game.coins==coins,"Picking a furnishing must begin a real uncharged placement in the shop")
+  var slot=renovation.slot(id,1)
+  var target=view.get_global_transform_with_canvas()*(slot.get_center()*world_stretch)
+  var movement=InputEventMouseMotion.new();movement.position=target;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
+  get_viewport().push_input(movement,true)
+  await pointer_event(target,false)
+  verify_item_debug(game.renovation.phase=="placed" and game.coins==coins,"Dropping the furnishing at its architectural spot must leave four unfastened nails")
+  await snapshot("manual-renovation-"+id+"-placed-screen")
+  var nails=renovation.nails(game).duplicate()
+  for i in range(nails.size()):
+   var hammer=view.get_global_transform_with_canvas()*(Vector2(437,280)*world_stretch)
+   await pointer_event(hammer,true)
+   verify_item_debug(view.hammer_held,"The actual hammer on the wall must be picked up")
+   var point=view.get_global_transform_with_canvas()*(nails[i]*world_stretch)
+   var above=point-Vector2(0,42)
+   movement=InputEventMouseMotion.new();movement.position=above;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
+   movement.relative=Vector2.ZERO;get_viewport().push_input(movement,true)
+   await get_tree().process_frame
+   movement=InputEventMouseMotion.new();movement.position=point;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
+   movement.relative=point-above;get_viewport().push_input(movement,true)
+   await get_tree().process_frame
+   await pointer_event(point,false)
+   if i<3: verify_item_debug(game.coins==coins and int(game.furnishings[id])==0,"The first three real hammer strokes must not charge or install prematurely")
+   await get_tree().create_timer(.25).timeout
+  verify_item_debug(game.renovation.is_empty() and int(game.furnishings[id])==1,"Four actual downstrokes must install the selected furnishing once")
+  var cost=int(game.Production.lookup(game.Production.UPGRADES,id).cost)
+  verify_item_debug(game.coins==coins-cost,"Only the installed upgrade may charge its saved quoted price")
+  await snapshot("manual-renovation-"+id+"-installed-screen")
+  close_modal()
+ var alcove=alcove_place
+ verify_item_debug(alcove.walls.size()==5,"A newly installed shelf must have an actual one-way collision platform in the alcove")
+ var item=game.clean_item("bottle");item.location="alcove";item.physics_x=.48;item.physics_y=.12;item.physics_rotation=0.0
+ game.stock.append(item);refresh()
+ alcove=alcove_place
+ await get_tree().create_timer(2.2).timeout
+ var body=alcove.bodies[str(item.uid)]
+ verify_item_debug(body.position.y<alcove.size.y*.75 and body.position.y>alcove.size.y*.40,"The installed board must physically hold a falling item above the former alcove floor")
+ await snapshot("manual-renovation-shelf-support-screen")
+ game=before;closed=old_closed;refresh()
+ print("RENOVATION_UI_OK: real catalog drag, four hammer downstrokes, exactly one payment, live interior and a supporting one-way shelf")
 
 func check_supply_map_ui():
  var before=game

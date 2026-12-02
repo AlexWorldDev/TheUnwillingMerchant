@@ -1,0 +1,48 @@
+{
+  "mode": "built-in image_gen",
+  "workspace": "F:/game",
+  "sources": [
+    "assets/detail/craft-kitchen-v1.png",
+    "assets/detail/craft-alchemy-v1.png",
+    "assets/detail/craft-tools-v1.png",
+    "assets/detail/craft-ingredients-v1.png",
+    "assets/detail/craft-furniture-v1.png"
+  ],
+  "sprites": [
+    "assets/detail/crafting/furniture/alchemy.png",
+    "assets/detail/crafting/furniture/board.png",
+    "assets/detail/crafting/furniture/kitchen.png",
+    "assets/detail/crafting/furniture/lights.png",
+    "assets/detail/crafting/furniture/planters.png",
+    "assets/detail/crafting/furniture/rack.png",
+    "assets/detail/crafting/furniture/rug.png",
+    "assets/detail/crafting/furniture/sign.png",
+    "assets/detail/crafting/furniture/supplies.png",
+    "assets/detail/crafting/ingredients/bottle.png",
+    "assets/detail/crafting/ingredients/flower.png",
+    "assets/detail/crafting/ingredients/grain.png",
+    "assets/detail/crafting/ingredients/herb.png",
+    "assets/detail/crafting/ingredients/honey.png",
+    "assets/detail/crafting/ingredients/milk.png",
+    "assets/detail/crafting/ingredients/mushroom.png",
+    "assets/detail/crafting/ingredients/oil.png",
+    "assets/detail/crafting/ingredients/root.png",
+    "assets/detail/crafting/ingredients/salt.png",
+    "assets/detail/crafting/ingredients/vegetable.png",
+    "assets/detail/crafting/ingredients/wax.png",
+    "assets/detail/crafting/tools/bellows.png",
+    "assets/detail/crafting/tools/bowl.png",
+    "assets/detail/crafting/tools/flask.png",
+    "assets/detail/crafting/tools/hammer.png",
+    "assets/detail/crafting/tools/mold.png",
+    "assets/detail/crafting/tools/mortar.png",
+    "assets/detail/crafting/tools/pestle.png",
+    "assets/detail/crafting/tools/plate.png",
+    "assets/detail/crafting/tools/spoon.png"
+  ],
+  "prompts": [
+    "Tools/TownSource/manual-crafting-art-prompts-v1.json",
+    "Tools/TownSource/manual-crafting-alpha-prompts-v1.json"
+  ],
+  "bake": "Tools/bake_crafting.gd"
+}

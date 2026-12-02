@@ -20,7 +20,10 @@ func _draw():
  draw_rect(Rect2(Vector2.ONE,place.size-Vector2.ONE*2),WALL,false,2)
  for wall in place.walls:
   if is_instance_valid(wall):
-   draw_collisions(wall,WALL)
+   var platform=false
+   for child in wall.get_children():
+    if child is CollisionShape2D and child.one_way_collision: platform=true
+   draw_collisions(wall,PLATFORM if platform else WALL)
  if is_instance_valid(place.middle):
   draw_collisions(place.middle,PLATFORM)
   var y=place.size.y*.46

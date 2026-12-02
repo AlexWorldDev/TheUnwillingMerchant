@@ -35,10 +35,13 @@ func _initialize():
  DirAccess.remove_absolute(path)
  var presented=game.stock.back()
  presented.location="counter"
+ # This fixture tests outstanding requests, independently of a resident's
+ # generated poverty or the separate exhausted-budget end-of-visit rule.
+ game.citizen(1).wealth=1000
  game.visitor={"type":"buyer","person":1,"requests":[game.buyer_request("dagger",1,1),game.buyer_request("relic",1,1)]}
  check(game.select_buyer_stock(presented.uid),"A physically presented owned item can satisfy a buyer request")
  result=game.negotiate(game.visitor.offer)
  check(result.ok and game.stock.size()==2 and game.stock==original,"Selling removes only the presented UID and preserves shelf belongings")
- check(game.visitor.requests.size()==1 and game.visitor.requests[0].id=="relic","A missing requested item remains pending")
+ check(game.visitor.get("requests",[]).size()==1 and game.visitor.get("requests",[])[0].id=="relic","A missing requested item remains pending")
  print("VISUAL_STORAGE_TESTS: %d passed, %d failed" % [passed,failed])
  quit(0 if failed==0 else 1)

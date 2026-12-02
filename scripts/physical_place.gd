@@ -20,6 +20,7 @@ var grabbed_at=Vector2.ZERO
 var dragging: bool = false
 var save_timer: float = 0
 var dirty: bool = false
+var shelf_level: int = -1
 
 func _ready():
  mouse_filter=Control.MOUSE_FILTER_STOP
@@ -79,6 +80,9 @@ func update_geometry():
  middle=null
  if kind=="shelf":
   middle=wall(Rect2(0,size.y*.46,size.x,5),true)
+ elif kind=="alcove" and game!=null:
+  for level in range(1,int(game.furnishings.shelves)+1):
+   walls.append(wall(Rect2(0,size.y*(1-.25*level),size.x,6),true))
  for body in bodies.values():
   if body.item.has("physics_x") and not body.held:
    body.position=bounded(Vector2(float(body.item.physics_x)*size.x,float(body.item.physics_y)*size.y),body.geometry,body.rotation)
@@ -115,6 +119,9 @@ func entries() -> Array:
 func synchronize():
  if game==null or not is_instance_valid(viewport):
   return
+ if shelf_level!=int(game.furnishings.shelves):
+  shelf_level=int(game.furnishings.shelves)
+  update_geometry()
  if model_id!=game.get_instance_id():
   clear_bodies()
   model_id=game.get_instance_id()
@@ -294,12 +301,17 @@ func _process(_delta):
 func plan_spots(batch: Array) -> Array:
  var reserved: Array[Rect2]=[]
  var poses: Array=[]
+ var edges:Array=[0.0,size.y]
+ if kind=="shelf": edges=[0.0,size.y*.46,size.y]
+ elif kind=="alcove" and game!=null:
+  for level in range(1,int(game.furnishings.shelves)+1): edges.append(size.y*(1-.25*level))
+  edges.sort()
  for item in batch:
   var data=Shapes.geometry(item)
   var placed=false
-  for bay in range(2 if kind=="shelf" else 1):
-   var top=0.0 if bay==0 else size.y*.46+6
-   var bottom=size.y*.46 if kind=="shelf" and bay==0 else size.y
+  for bay in range(edges.size()-1):
+   var top=float(edges[bay])+(6 if bay>0 else 0)
+   var bottom=float(edges[bay+1])
    for y in range(ceili(top+data.size.y*.5+2),floori(bottom-data.size.y*.5-1),10):
     for x in range(ceili(data.size.x*.5+2),floori(size.x-data.size.x*.5-1),12):
      var centre=Vector2(x,y)

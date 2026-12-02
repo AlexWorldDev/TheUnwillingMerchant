@@ -11,7 +11,10 @@ const SpokenItems = preload("res://scripts/spoken_items.gd")
 const Negotiation = preload("res://scripts/negotiation.gd")
 const Town=preload("res://scripts/town_simulation.gd")
 const Routes=preload("res://scripts/supply_routes.gd")
-const SAVE_VERSION = 15
+const Craft=preload("res://scripts/manual_crafting.gd")
+const SAVE_VERSION = 16
+var workbenches:Dictionary={}
+var renovation:Dictionary={}
 const FREEDOM_PRICE = 1200
 const LORD_NAME = "барон Воронец"
 var town: Dictionary = {}
@@ -1492,7 +1495,7 @@ func receive_order(uid: String) -> String:
 func save_to(path: String) -> bool:
  var data: Dictionary = {"version":SAVE_VERSION, "rng_seed":str(rng.seed),"rng_state":str(rng.state)}
  data.storage_rows_floor = storage_rows_floor
- for key in ["day","coins","reputation","stock","ledger","visitor","served","capacity","income","spending","suspicion","day_opening","strike","won","lost","upgrade","news","demand","report","checks_left","inspected_today","closed","trading_open","town","personal_relations","citizen_records","pending_trade","cash_piles","cash_sequence","trade_log","trade_log_sequence","furnishings","materials","jobs","pots","orders","paid_week","arrears","missed_payments","tribute_paid"]:
+ for key in ["day","coins","reputation","stock","ledger","visitor","served","capacity","income","spending","suspicion","day_opening","strike","won","lost","upgrade","news","demand","report","checks_left","inspected_today","closed","trading_open","town","personal_relations","citizen_records","pending_trade","cash_piles","cash_sequence","trade_log","trade_log_sequence","furnishings","materials","jobs","pots","orders","paid_week","arrears","missed_payments","tribute_paid","workbenches","renovation"]:
   data[key] = get(key)
  var file = FileAccess.open(path+".tmp",FileAccess.WRITE)
  if file == null:
@@ -1505,7 +1508,7 @@ func load_from(path: String) -> bool:
  if not FileAccess.file_exists(path):
   return false
  var data = restore_integers(JSON.parse_string(FileAccess.get_file_as_string(path)))
- if not data is Dictionary or not int(data.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,SAVE_VERSION]:
+ if not data is Dictionary or not int(data.get("version",0)) in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,SAVE_VERSION]:
   return false
  if not data.get("stock") is Array or not data.get("reputation") is Dictionary:
   return false
@@ -1520,6 +1523,8 @@ func load_from(path: String) -> bool:
  for key in ["paid_week","arrears","missed_payments","tribute_paid"]:
   set(key,int(data.get(key,0)))
  town=data.town.duplicate(true) if data.get("town") is Dictionary else Town.create(int(data.get("rng_seed",1)),day)
+ workbenches=data.get("workbenches",{}).duplicate(true) if data.get("workbenches") is Dictionary else {}
+ renovation=data.get("renovation",{}).duplicate(true) if data.get("renovation") is Dictionary else {}
  if int(town.get("portrait_version",0))<2: preload("res://scripts/portrait_library.gd").assign_all(town)
  Town.upgrade_content(town,day)
  if not data.get("town") is Dictionary:

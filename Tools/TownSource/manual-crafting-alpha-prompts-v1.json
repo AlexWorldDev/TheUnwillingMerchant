@@ -1,0 +1,15 @@
+{
+  "mode": "built-in image_gen",
+  "jobs": [
+    {
+      "id": "ingredients-clean",
+      "file": "craft-ingredients-v1.png",
+      "prompt": "Production transparent sprite atlas of twelve actual ingredient portions for a medieval cooking/alchemy physics game. Exact4columns3rows on1536x1024, equal cells, one complete isolated ingredient percell, generous clear margins. Order lefttoright topbottom:1)small bunch of fresh medicinal green leaves.2)small cluster of violet lavender blossoms.3)single cut turnip root with leafy stub.4)three woodland mushrooms together.5)small onion and cut carrot portion together.6)small scoop-shaped mound of pale wheat flour, no scoop/container.7)single rich golden viscous honey glob with short drip, NO JAR.8)single amber olive-oil droplet, NO BOTTLE.9)single milky ivory-white liquid droplet with small splash, NO JUG.10)small chunk of golden beeswax.11)little pale crystalline salt heap.12)single empty clear medieval glass vial upright. Warm detailed hand-painted historical RPG art, natural materials, shallow3quarter front-facing view, crisp enough to identify at64pixels, earthy palette, no cartoon, no pixelart, no icons frames, no text, no hands. Genuine transparent alpha everywhere outside actual objects; no painted checkerboard or white halos, no cast opaque floor shadows.\nABSOLUTE REQUIREMENT: each object is a CUTOUT with an alpha channel. The whole space between and around the12objects MUST BE FULLY TRANSPARENT, not a coloured gradient, not diffuse shadows, not a white or checker background. No background illustration at all. Treat this as game sprite extraction, not a still life arrangement."
+    },
+    {
+      "id": "furniture-clean",
+      "file": "craft-furniture-v1.png",
+      "prompt": "Background extraction only. Cut out these nine medieval furnishings exactly as currently drawn. KEEP the carved sign, red rug, shelf rack, candle sconce, cabinet, trivet, herb rack, scroll and long shelfboard unchanged and in the same3x3 positions. REMOVE ALL the grey/beige/coloured background haze around and between every object, including behind the sign hooks and underneath the shelfboard. Genuine completely clear transparent alpha in every background pixel. No gradients, no new shadows, no retouching the objects. Preserve exact canvas and cell layout."
+    }
+  ]
+}
