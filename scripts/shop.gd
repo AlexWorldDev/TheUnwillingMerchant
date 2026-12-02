@@ -2666,6 +2666,11 @@ func check_renovation_ui():
   open_improvements()
   await get_tree().process_frame
   var view=overlay.find_child("RenovationView",true,false)
+  for entry in Production.UPGRADES:
+   var pick=view.catalog.find_child("FurniturePick_"+str(entry.id),true,false)
+   var icon=pick.get_node("FurnitureIcon")
+   verify_item_debug(icon.size.is_equal_approx(Vector2(67,61)) and Rect2(Vector2.ZERO,pick.size).encloses(Rect2(icon.position,icon.size)),"Every furniture picture must remain a compact icon inside its own readable catalog row")
+  await snapshot("manual-renovation-"+id+"-catalog-screen")
   var row=view.catalog.find_child("FurniturePick_"+id,true,false)
   var coins=game.coins
   await pointer_event(row.get_global_transform_with_canvas()*(row.size*.5),true)
@@ -2677,25 +2682,52 @@ func check_renovation_ui():
   await pointer_event(target,false)
   verify_item_debug(game.renovation.phase=="placed" and game.coins==coins,"Dropping the furnishing at its architectural spot must leave four unfastened nails")
   await snapshot("manual-renovation-"+id+"-placed-screen")
+  var book=stage.get_node("WorldObject0")
+  var active_overlay=overlay
+  await ui_click(book.get_global_transform_with_canvas()*(book.size*.5))
+  verify_item_debug(overlay==active_overlay and not is_instance_valid(guide_window),"Construction must block accidental clicks on shop objects behind its work area")
   var nails=renovation.nails(game).duplicate()
+  var tool=stage.get_node("WorldObject7")
+  var hammer=tool.get_global_transform_with_canvas()*(tool.size*.5)
+  await ui_click(hammer)
+  verify_item_debug(view.hammer_held and not view.hammer_down and view.hammer_preview.visible and not tool.visible,"A normal press-and-release on the real wall tool must leave a visible equipped hammer")
+  var hover=InputEventMouseMotion.new();hover.position=view.get_global_transform_with_canvas()*(nails[0]*world_stretch)
+  hover.relative=Vector2(0,42);get_viewport().push_input(hover,true)
+  await get_tree().process_frame
+  verify_item_debug(game.renovation.nails.count(false)==4,"Moving an equipped hammer over a nail without pressing must not build or charge anything")
+  await snapshot("manual-renovation-"+id+"-hammer-equipped-screen")
   for i in range(nails.size()):
-   var hammer=view.get_global_transform_with_canvas()*(Vector2(437,280)*world_stretch)
-   await pointer_event(hammer,true)
-   verify_item_debug(view.hammer_held,"The actual hammer on the wall must be picked up")
    var point=view.get_global_transform_with_canvas()*(nails[i]*world_stretch)
-   var above=point-Vector2(0,42)
-   movement=InputEventMouseMotion.new();movement.position=above;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
-   movement.relative=Vector2.ZERO;get_viewport().push_input(movement,true)
-   await get_tree().process_frame
-   movement=InputEventMouseMotion.new();movement.position=point;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
-   movement.relative=point-above;get_viewport().push_input(movement,true)
-   await get_tree().process_frame
-   await pointer_event(point,false)
-   if i<3: verify_item_debug(game.coins==coins and int(game.furnishings[id])==0,"The first three real hammer strokes must not charge or install prematurely")
+   if id=="shelves" and i==0:
+    var above=point-Vector2(0,42)
+    await pointer_event(above,true)
+    movement=InputEventMouseMotion.new();movement.position=point;movement.button_mask=MOUSE_BUTTON_MASK_LEFT
+    movement.relative=point-above;get_viewport().push_input(movement,true)
+    await get_tree().process_frame
+    await pointer_event(point,false)
+   else: await ui_click(point)
+   if i<3:
+    verify_item_debug(game.coins==coins and int(game.furnishings[id])==0 and view.hammer_held,"The first three real hammer strokes must retain the equipped tool without charging or installing prematurely")
+   if i==0:
+    var back=InputEventMouseButton.new();back.position=point;back.button_index=MOUSE_BUTTON_RIGHT;back.pressed=true
+    get_viewport().push_input(back,true);await get_tree().process_frame
+    back=InputEventMouseButton.new();back.position=point;back.button_index=MOUSE_BUTTON_RIGHT;back.pressed=false
+    get_viewport().push_input(back,true);await get_tree().process_frame
+    verify_item_debug(not view.hammer_held and not view.hammer_preview.visible and tool.visible,"Putting the hammer back must remove its cursor drawing and restore the actual wall tool")
+    if id=="lights":
+     close_modal();open_improvements();await get_tree().process_frame
+     view=overlay.find_child("RenovationView",true,false)
+     verify_item_debug(game.renovation.phase=="placed" and game.renovation.nails[0] and not view.catalog.visible and game.coins==coins,"A previously placed furnishing must resume its saved nail progress without restarting or charging")
+    await ui_click(hammer)
+    verify_item_debug(view.hammer_held,"The returned hammer must be available for picking up again")
+    await ui_click(hammer)
+    verify_item_debug(not view.hammer_held and tool.visible,"Clicking the hammer's actual wall position again must put the equipped tool back")
+    await ui_click(hammer)
    await get_tree().create_timer(.25).timeout
   verify_item_debug(game.renovation.is_empty() and int(game.furnishings[id])==1,"Four actual downstrokes must install the selected furnishing once")
   var cost=int(game.Production.lookup(game.Production.UPGRADES,id).cost)
   verify_item_debug(game.coins==coins-cost,"Only the installed upgrade may charge its saved quoted price")
+  verify_item_debug(not view.hammer_held and not view.hammer_preview.visible and view.catalog.visible,"Finishing the furnishing must return the hammer and restore the compact catalogue")
   await snapshot("manual-renovation-"+id+"-installed-screen")
   close_modal()
  var alcove=alcove_place
@@ -2708,7 +2740,7 @@ func check_renovation_ui():
  verify_item_debug(body.position.y<alcove.size.y*.75 and body.position.y>alcove.size.y*.40,"The installed board must physically hold a falling item above the former alcove floor")
  await snapshot("manual-renovation-shelf-support-screen")
  game=before;closed=old_closed;refresh()
- print("RENOVATION_UI_OK: real catalog drag, four hammer downstrokes, exactly one payment, live interior and a supporting one-way shelf")
+ print("RENOVATION_UI_OK: eight contained catalogue icons, click-to-equip visible hammer, hover without striking, click and held strokes, putting the tool back, exactly one payment and a supporting one-way shelf")
 
 func check_supply_map_ui():
  var before=game
