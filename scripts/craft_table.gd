@@ -100,6 +100,19 @@ func bounded(b,point:Vector2,angle:float) -> Vector2:
  var extent=Vector2(absf(cos(angle))*half.x+absf(sin(angle))*half.y,absf(sin(angle))*half.x+absf(cos(angle))*half.y)
  return point.clamp(Vector2(extent.x+2,-150+extent.y),Vector2(WORLD.x-extent.x-2,629-extent.y))
 
+func supported_release(b,point:Vector2,angle:float) -> Vector2:
+ point=bounded(b,point,angle)
+ var half:Vector2=b.data.size*.5
+ var reach=absf(sin(angle))*half.x+absf(cos(angle))*half.y
+ var platforms:Array=[fire_area()]
+ if station=="alchemy": platforms.append(Rect2(990,508,103,10))
+ # Frozen drags can cross a support. Resume collisions above it rather than
+ # placing half the vessel through the solid top and letting it fall below.
+ for area in platforms:
+  if point.x>area.position.x and point.x<area.end.x and point.y-reach<area.position.y and point.y+reach>area.position.y:
+   point.y=area.position.y-reach-1
+ return point
+
 func synchronize():
  var s=work()
  var desired:Dictionary={"vessel":true,"stir":true,"bellows":true}
@@ -186,7 +199,7 @@ func release():
  var b=held
  if b==null: return
  held=null
- b.release_at(bounded(b,b.position,motion.angle),motion.angle,motion.release_velocity(),motion.angular_velocity)
+ b.release_at(supported_release(b,b.position,motion.angle),motion.angle,motion.release_velocity(),motion.angular_velocity)
  var result:Dictionary={}
  if RETURN.has_point(pointer):
   if b.role=="portion": result=model.return_piece(host.game,station,b.key)

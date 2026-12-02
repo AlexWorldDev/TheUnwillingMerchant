@@ -2634,7 +2634,10 @@ func check_manual_craft_ui():
     await craft_drag(bench,bench.sources.bottle.get_center(),bench.OUTLET.get_center(),65)
    else:
     await get_tree().create_timer(.6).timeout
-    await craft_drag(bench,craft_body_grip(bench.bodies.finisher,Vector2(.5,.15)),bench.OUTLET.get_center(),65)
+    var receiver=bench.bodies.finisher
+    var receiver_grip=craft_body_grip(receiver,Vector2(.5,.15))
+    var handle=receiver.to_local(receiver_grip)
+    await craft_drag(bench,receiver_grip,Vector2(bench.OUTLET.get_center().x,450)+handle,65)
   await get_tree().create_timer(.4).timeout
   var work=game.Craft.state(game,station)
   if station=="alchemy": await get_tree().create_timer(1.2).timeout
